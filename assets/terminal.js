@@ -108,7 +108,10 @@
     const b = document.querySelector("[data-pago]");
     b.href = CFG.PAGO_URL; b.textContent = "Comprar"; b.removeAttribute("aria-disabled");
   }
-  if (CFG.PRECIO) document.querySelector("[data-precio]").textContent = CFG.PRECIO;
+  const pr = document.querySelector("[data-precio]");
+  if (CFG.PRECIO_LANZAMIENTO && CFG.PRECIO_LISTA)
+    pr.innerHTML = `<s>${CFG.PRECIO_LISTA}</s> <b class="lanz">${CFG.PRECIO_LANZAMIENTO}</b> precio de lanzamiento`;
+  else if (CFG.PRECIO_LISTA) pr.innerHTML = `<b class="lanz">${CFG.PRECIO_LISTA}</b>`;
 
   // para los que abren la consola
   console.log("%cHola, amigo.", "font:700 22px monospace;color:#E4231F");

@@ -59,6 +59,7 @@
     const total = L.partes.reduce((a, p) => a + p.caps.length, 0);
     return `<div class="fin"><p class="rotulo">Fin de la vista previa</p><h1>¿Y ahora, amigo?</h1>
       <p>Leíste el prólogo y los primeros capítulos. Quedan ${total - (caps.length - 1)} más: Linux y Windows por dentro, redes, web, contraseñas, Active Directory, nube, IA y respuesta a incidentes.</p>
+      ${CFG.PRECIO_LISTA ? `<p>${CFG.PRECIO_LANZAMIENTO ? `<s>${CFG.PRECIO_LISTA}</s> <strong>${CFG.PRECIO_LANZAMIENTO}</strong> de lanzamiento` : `<strong>${CFG.PRECIO_LISTA}</strong>`}</p>` : ""}
       <p>${pago}<br><a class="boton sec" href="../#indice">Ver el índice completo</a></p>
       <p>Abrí la terminal. Nos vemos adentro.</p></div>`;
   }
