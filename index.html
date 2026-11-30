@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hola, amigo: un libro de seguridad ofensiva y defensiva</title>
+<meta name="description" content="Un libro para aprender a romper sistemas y, sobre todo, a cuidarlos. Rojo, azul y púrpura. De Eliot Albordson (@mrRobord).">
+<meta name="theme-color" content="#03070e">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Hola, amigo: un libro de seguridad ofensiva y defensiva">
+<meta property="og:description" content="62 capítulos para aprender a romper sistemas y, sobre todo, a cuidarlos. Leé el prólogo gratis.">
+<meta property="og:image" content="https://mrrobord.github.io/assets/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mrRobord">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4">
+</head>
+<body>
+<!-- TODO: sacar /robots.txt antes de publicar. -->
+<canvas id="binario" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero">
+    <div class="term" id="term" role="region" aria-label="Terminal de bienvenida">
+      <div class="term-barra"><span></span><span></span><span></span><b>invitado@hola-amigo: ~</b></div>
+      <div class="term-cuerpo" id="salida" aria-live="polite"></div>
+      <form class="term-linea" id="linea" autocomplete="off">
+        <label for="cmd" class="prompt">invitado@hola-amigo:~$</label>
+        <input id="cmd" name="cmd" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Escribí un comando">
+      </form>
+      <div class="chips" aria-label="Comandos">
+        <button data-cmd="leer">leer</button>
+        <button data-cmd="comprar">comprar</button>
+        <button data-cmd="indice">indice</button>
+        <button data-cmd="help">help</button>
+      </div>
+    </div>
+    <figure class="tapa">
+      <img src="assets/img/tapa.jpg" alt="Tapa de Hola, amigo: un libro de seguridad ofensiva y defensiva, de Eliot Albordson" width="800" height="1200">
+    </figure>
+  </section>
+
+  <section class="contra" id="libro">
+    <h2>Hola, amigo.</h2>
+    <p>Nadie te enseña de verdad cómo se entra a un sistema. Te tiran comandos sueltos, te dicen "practicá" y te dejan solo frente a la terminal.</p>
+    <p>Este libro es otra cosa. Cada técnica se ataca, se ve y se mejora: <span class="r">rojo</span>, <span class="a">azul</span> y <span class="p">púrpura</span>. Primero entendés por qué funciona un ataque; después, qué huella deja y cómo se lo frena.</p>
+    <p>62 capítulos: Linux y Windows por dentro, redes, web, contraseñas, escalada de privilegios, túneles, Active Directory, nube e inteligencia artificial. Con un laboratorio propio para practicar todo sin tocar lo ajeno.</p>
+    <p>Sin humo. Sin recetas para delincuentes. Con todo lo que necesitás para entender cómo se rompe un sistema y cómo se lo cuida.</p>
+    <p><a class="boton" href="leer/">Leer el prólogo gratis</a></p>
+  </section>
+
+  <section class="adentro" id="indice">
+    <h2>Qué hay adentro</h2>
+    <p class="nota">El prólogo y los capítulos 1 y 2 se leen gratis acá mismo.</p>
+    <div id="partes"></div>
+  </section>
+
+  <section class="comprar" id="comprar">
+    <h2>Conseguilo</h2>
+    <div class="opciones">
+      <article class="opcion">
+        <h3>Digital</h3>
+        <p>El libro completo en PDF, con los diagramas a color, y el lector web en el celu o la compu.</p>
+        <p class="precio" data-precio>Precio de lanzamiento: muy pronto</p>
+        <a class="boton" data-pago href="#comprar" aria-disabled="true">Muy pronto</a>
+      </article>
+      <article class="opcion">
+        <h3>Tapa dura</h3>
+        <p>La edición impresa, con el material del laboratorio a un QR de distancia.</p>
+        <p class="precio">Tirada corta</p>
+        <a class="boton secundario" href="https://x.com/mrRobord" rel="noopener">Avisame por X</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>© 2026 Eliot Albordson · <a href="https://x.com/mrRobord" rel="noopener">@mrRobord</a> · <a href="https://github.com/mrrobord/hola-amigo" rel="noopener">Material del laboratorio</a></p>
+  <p class="chico">Todo lo que se enseña se practica en un laboratorio propio o con autorización escrita.</p>
+</footer>
+
+<script src="assets/config.js?v=4"></script>
+<script src="assets/datos.js?v=4"></script>
+<script src="assets/binario.js?v=4"></script>
+<script src="assets/terminal.js?v=4"></script>
+</body>
+</html>

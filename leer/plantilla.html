@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="papel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leer — Hola, amigo</title>
+<meta name="description" content="Leé gratis el prólogo y los primeros capítulos de Hola, amigo: un libro de seguridad ofensiva y defensiva.">
+<meta name="theme-color" content="#03070e">
+<meta property="og:title" content="Hola, amigo — leé el prólogo gratis">
+<meta property="og:image" content="https://mrrobord.github.io/assets/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lector.css?v=4">
+<script>try{var t=localStorage.getItem("ha-tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="noche";}catch(e){}</script>
+</head>
+<body>
+<header class="barra">
+  <button class="icono" id="b-indice" aria-controls="indice" aria-expanded="false">Índice</button>
+  <a href="../" title="Volver al inicio">HOLA, AMIGO:</a>
+  <span class="titulo" id="titulo"></span>
+  <button class="icono" id="b-ajustes" aria-controls="ajustes" aria-expanded="false" aria-label="Tamaño de letra y tema">Aa</button>
+</header>
+
+<main class="escenario" id="escenario">
+  <div class="libro" id="libro" role="document" aria-roledescription="libro">
+    <div class="cabeza" aria-hidden="true"><span id="cab1"></span><span id="cab2"></span></div>
+    <div class="vista"><div class="flujo" id="flujo"></div></div>
+    <div class="folio" aria-hidden="true"><span id="fol1"></span><span id="fol2"></span></div>
+  </div>
+  <div class="ayuda" id="ayuda">Tocá los bordes o deslizá para pasar la página</div>
+</main>
+
+<footer class="pie">
+  <button class="icono" id="ant" aria-label="Página anterior">‹</button>
+  <span class="pag" id="pag" aria-live="polite"></span>
+  <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+  <button class="icono" id="sig" aria-label="Página siguiente">›</button>
+</footer>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="indice" aria-label="Índice" hidden>
+  <button class="icono cerrar" data-cerrar>Cerrar</button>
+  <h2>Índice</h2>
+  <div id="lista"></div>
+</aside>
+<aside class="panel der" id="ajustes" aria-label="Ajustes de lectura" hidden>
+  <button class="icono cerrar" data-cerrar>Cerrar</button>
+  <h2>Lectura</h2>
+  <p>Tamaño de letra</p>
+  <div class="fila"><button id="menos" aria-label="Achicar letra">A−</button><button id="mas" aria-label="Agrandar letra">A+</button></div>
+  <p>Tema</p>
+  <div class="fila"><button data-tema="papel" aria-pressed="false">Papel</button><button data-tema="noche" aria-pressed="false">Noche</button></div>
+  <p style="color:#7f97b4">Teclado: ← → o espacio para pasar página.</p>
+</aside>
+
+<!--CAPITULOS-->
+
+<script src="../assets/config.js?v=4"></script>
+<script src="../assets/datos.js?v=4"></script>
+<script src="../assets/lector.js?v=4"></script>
+</body>
+</html>

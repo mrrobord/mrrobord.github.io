@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /0x31/
+
+# Los robots no entran. Vos sí.

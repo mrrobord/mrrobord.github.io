@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="papel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leer — Hola, amigo</title>
+<meta name="description" content="Leé gratis el prólogo y los primeros capítulos de Hola, amigo: un libro de seguridad ofensiva y defensiva.">
+<meta name="theme-color" content="#03070e">
+<meta property="og:title" content="Hola, amigo — leé el prólogo gratis">
+<meta property="og:image" content="https://mrrobord.github.io/assets/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lector.css?v=4">
+<script>try{var t=localStorage.getItem("ha-tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="noche";}catch(e){}</script>
+</head>
+<body>
+<header class="barra">
+  <button class="icono" id="b-indice" aria-controls="indice" aria-expanded="false">Índice</button>
+  <a href="../" title="Volver al inicio">HOLA, AMIGO:</a>
+  <span class="titulo" id="titulo"></span>
+  <button class="icono" id="b-ajustes" aria-controls="ajustes" aria-expanded="false" aria-label="Tamaño de letra y tema">Aa</button>
+</header>
+
+<main class="escenario" id="escenario">
+  <div class="libro" id="libro" role="document" aria-roledescription="libro">
+    <div class="cabeza" aria-hidden="true"><span id="cab1"></span><span id="cab2"></span></div>
+    <div class="vista"><div class="flujo" id="flujo"></div></div>
+    <div class="folio" aria-hidden="true"><span id="fol1"></span><span id="fol2"></span></div>
+  </div>
+  <div class="ayuda" id="ayuda">Tocá los bordes o deslizá para pasar la página</div>
+</main>
+
+<footer class="pie">
+  <button class="icono" id="ant" aria-label="Página anterior">‹</button>
+  <span class="pag" id="pag" aria-live="polite"></span>
+  <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+  <button class="icono" id="sig" aria-label="Página siguiente">›</button>
+</footer>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="indice" aria-label="Índice" hidden>
+  <button class="icono cerrar" data-cerrar>Cerrar</button>
+  <h2>Índice</h2>
+  <div id="lista"></div>
+</aside>
+<aside class="panel der" id="ajustes" aria-label="Ajustes de lectura" hidden>
+  <button class="icono cerrar" data-cerrar>Cerrar</button>
+  <h2>Lectura</h2>
+  <p>Tamaño de letra</p>
+  <div class="fila"><button id="menos" aria-label="Achicar letra">A−</button><button id="mas" aria-label="Agrandar letra">A+</button></div>
+  <p>Tema</p>
+  <div class="fila"><button data-tema="papel" aria-pressed="false">Papel</button><button data-tema="noche" aria-pressed="false">Noche</button></div>
+  <p style="color:#7f97b4">Teclado: ← → o espacio para pasar página.</p>
+</aside>
+
+<template id="t-prologo"><header class="apertura"><p class="rotulo">&nbsp;</p><h1>Prólogo</h1></header>
+<p>¿Estás ahí?</p>
+<p>Bien. Necesitaba que estuvieras. Te inventé para esto, así que no te asustes: no sos el primero al que le hablo sin que conteste. Es más fácil así. A vos te puedo contar las cosas como son. A la gente de afuera, no tanto.</p>
+<p>Te voy a contar un secreto. No es gran cosa, pero no se lo digo a cualquiera.</p>
+<p>El mundo está roto.</p>
+<p>No lo digo en sentido poético. Lo digo como lo diría alguien que mira cómo funcionan las cosas por dentro. Las contraseñas son el nombre del perro y el año en que nació el hijo. Los bancos guardan tu plata detrás de sistemas que nadie actualiza desde hace diez años. Las empresas juran que tus datos están seguros mientras los tienen en un servidor que cualquiera con paciencia puede leer. Todos lo saben un poco. Casi nadie quiere mirarlo de frente.</p>
+<p>Yo no puedo dejar de mirarlo.</p>
+<p>Me pasa desde chico. Entro a un lugar y veo las puertas que quedaron abiertas. Uso una app y me pregunto qué hay detrás del botón. Escucho a alguien decir "eso no le pasa a nadie" y pienso en todas las veces que le pasó a alguien. Durante mucho tiempo creí que el problema era yo. Que estaba un poco desconectado, un poco de más, un poco fuera de lugar en un mundo que parecía funcionar perfecto para todos los demás.</p>
+<p>Después entendí otra cosa.</p>
+<hr>
+<p>Hay gente que le dice locura a esto. Puede ser.</p>
+<p>Pero aprendí algo que nadie me explicó: a veces la cabeza se arma una forma rara de ver el mundo para no romperse del todo. Si el mundo te resulta demasiado, la mente busca un refugio. Una manera de ordenar el caos. Una voz que te acompañe. Un sistema propio de reglas cuando las de afuera no tienen sentido.</p>
+<p>Esa forma rara de ver no es solamente una falla. También es una herramienta.</p>
+<p>La misma obsesión que no te deja dormir es la que te hace encontrar el error que nadie encontró. La misma desconfianza que te aísla es la que te hace leer el log que nadie lee. La misma incomodidad con el mundo es la que te empuja a entender cómo funciona por dentro. No para romperlo. Para que deje de darte miedo.</p>
+<p>Eso es la seguridad informática para mí. Aprender a mirar lo que está roto sin que te rompa.</p>
+<hr>
+<p>La doctora me escucha con la libreta cerrada. Siempre la cierra cuando cree que voy a decir algo importante.</p>
+<p>—¿Y por qué un libro? —me pregunta.</p>
+<p>—Porque cuando empecé no había nadie que me lo explicara de verdad —le digo—. Te tiraban comandos sueltos. Te decían "practicá". Te trataban como si fueras un delincuente por querer entender o como si fueras tonto por no saberlo ya.</p>
+<p>—¿Y vos querés ser el que lo explica?</p>
+<p>—Quiero que el que viene atrás no se sienta tan solo como me sentí yo.</p>
+<p>Se queda callada. Odio cuando se queda callada. Es su manera de decir que siga.</p>
+<p>—Además —agrego—, el que entiende cómo se rompe algo es el único que puede cuidarlo. Eso no lo enseña nadie. Te enseñan a atacar o te enseñan a defender, como si fueran dos mundos. Y son el mismo. Son dos lados de la misma puerta.</p>
+<p>—Rojo y azul —dice ella. Se lo conté la vez pasada.</p>
+<p>—Rojo y azul. Y en el medio, púrpura.</p>
+<p>—¿Y vos de qué color sos?</p>
+<p>Ahí me quedo callado yo.</p>
+<p>Ella sonríe un poco. Sabe que es una buena pregunta. Sabe que la respuesta no es un color: es una decisión. Lo que separa a un profesional de un delincuente no es lo que sabe. Es lo que hace con eso. Es pedir permiso. Es elegir proteger.</p>
+<p>—Uno o cero —le digo al final—. Prendido o apagado. Hacer o no hacer. Eso es lo que te pregunta el mundo todos los días.</p>
+<p>—¿Y qué elegís?</p>
+<p>—Hacer. Pero del lado correcto.</p>
+<p>Anota algo. Por primera vez en meses, no me molesta.</p>
+<hr>
+<p>Así que acá estamos, amigo.</p>
+<p>Este libro es lo que me hubiera gustado leer cuando empecé. Te voy a explicar cómo se entra a un sistema, de verdad, sin humo y sin miedo. Y cada vez que te muestre cómo se rompe algo, te voy a mostrar cómo se ve desde el otro lado y cómo se arregla. Porque aprender a atacar sin aprender a defender es quedarse con la mitad. Y la mitad, en esto, es peligrosa.</p>
+<p>Vas a necesitar paciencia. Vas a trabarte. Vas a sentir, más de una vez, que todos entienden menos vos. Es normal. Nos pasó a todos. La diferencia está en volver a sentarte al día siguiente.</p>
+<p>Una última cosa, antes de empezar.</p>
+<p>Si alguna vez el mundo te pesa demasiado, si esa forma rara de ver las cosas deja de ser un refugio y se vuelve una cárcel, pedí ayuda. Hablar con alguien no te hace débil. Yo tengo a la doctora. Vos buscate a quien sea. Las mejores herramientas de este libro no sirven de nada si el que las usa está roto por dentro.</p>
+<p>Ahora sí.</p>
+<p>Abrí la terminal.</p>
+<p>Hola, amigo.</p></template>
+<template id="t-cap1"><header class="apertura"><p class="rotulo">Capítulo 1</p><h1>Hola, amigo.</h1></header>
+<p>Hola, amigo.</p>
+<p>En enero de 2025, según se reportó, alguien entró al sistema de sueldos de la Policía de Seguridad Aeroportuaria. No rompió una puerta. No disparó un arma. Se llevó datos personales y descontó unos pocos miles de pesos por cabeza, con nombres de conceptos inventados, de los recibos de sueldo de los mismos agentes que cuidan nuestros aeropuertos.</p>
+<p>Pocos lo notaron al principio. Así funciona esto.</p>
+<p>Ahora hacete dos preguntas. ¿Cómo entró? ¿Y por qué nadie lo vio entrar?</p>
+<p>La primera pregunta es la del atacante. La segunda es la del defensor. Este libro te enseña a hacerte las dos al mismo tiempo. Eso tiene nombre: <strong>purple team</strong>.</p>
+<hr>
+<h2>0.0 — Qué vamos a romper y qué vamos a cazar</h2>
+<p>Nada, todavía.</p>
+<p>En este capítulo no vas a atacar ni defender ningún sistema. Y es uno de los más importantes, porque acá se decide si lo que hagas después es un trabajo o un delito.</p>
+<p>Al terminarlo vas a tener claro:</p>
+<ol><li>Qué son los equipos rojo, azul y púrpura, y por qué el púrpura es el que más vale hoy.</li><li>Cómo funciona el ciclo que vas a repetir en cada capítulo.</li><li>Los límites legales, tatuados en la cabeza.</li></ol>
+<p>En el capítulo 4 armamos el laboratorio. Ahí empieza la acción.</p>
+<hr>
+<h2>1.0 — La palabra que todos usan mal</h2>
+<p>En los diarios, "hacker" significa delincuente. En el oficio, significa otra cosa: alguien que entiende un sistema tan a fondo que puede hacerle hacer cosas para las que no fue diseñado.</p>
+<p>Esa habilidad es neutra. Lo que la vuelve buena o mala es una sola cosa: <strong>la autorización</strong>.</p>
+<p>Por eso el mundo de la seguridad habla de sombreros:</p>
+<ul><li><strong>Sombrero blanco</strong> (<em>white hat</em>). Tiene permiso por escrito. Ataca para encontrar fallas y las reporta para que se arreglen. Cobra por eso.</li><li><strong>Sombrero negro</strong> (<em>black hat</em>). No tiene permiso. Ataca para robar, extorsionar o destruir.</li><li><strong>Sombrero gris</strong> (<em>grey hat</em>). Entra sin permiso "con buenas intenciones" y después avisa. Suena noble. Ante la ley, en la mayoría de los países, es exactamente lo mismo que el negro.</li></ul>
+<p>Leé ese último punto otra vez. Las buenas intenciones no son una defensa legal.</p>
+<h2>1.1 — Rojo, azul y púrpura</h2>
+<p>Los sombreros hablan de ética. Los colores hablan de función.</p>
+<p>🔴 <strong>Red team.</strong> Los que atacan. Con autorización, simulan a un adversario real para encontrar por dónde se entra. Su pregunta: <em>¿cómo rompo esto?</em></p>
+<p>🔵 <strong>Blue team.</strong> Los que defienden. Monitorean, detectan, responden. Viven en los logs, las alertas y el SIEM (<em>Security Information and Event Management</em>: el sistema que junta los registros de toda la red y te avisa cuando algo huele mal). Su pregunta: <em>¿qué está pasando y cómo lo freno?</em></p>
+<p>🟣 <strong>Purple team.</strong> No es un tercer equipo con capucha púrpura. Es una <strong>forma de trabajar</strong>: rojo y azul sentados en la misma mesa. El rojo ejecuta una técnica. El azul mira si la vio. Si no la vio, la arreglan juntos. Y vuelven a probar.</p>
+<p>Durante años, el rojo y el azul se trataron como enemigos. El rojo entregaba un informe de 80 páginas, cobraba y se iba. El azul lo leía (a veces), se ofendía (siempre) y arreglaba la mitad. Al año siguiente, el rojo volvía y entraba por el mismo lugar.</p>
+<p>El purple team existe porque ese modelo fracasó.</p>
+<h2>1.2 — El ciclo</h2>
+<p>Cada capítulo técnico de este libro repite el mismo ciclo. Grabátelo:</p>
+<figure><img loading="eager" src="../assets/img/diagrama-cap01-ciclo.png" alt="El ciclo: atacar, ver, mejorar, mapear"></figure>
+<ol><li>🔴 <strong>Atacar.</strong> Ejecutás la técnica en tu laboratorio y entendés por qué funciona.</li><li>🔵 <strong>Ver.</strong> Buscás la huella que dejó: un log, un paquete, una alerta. O descubrís que no dejó ninguna, que es todavía más importante.</li><li>🟣 <strong>Mejorar.</strong> Escribís la regla de detección o aplicás la mitigación. Volvés a atacar. Comprobás que ahora se ve, o que ahora no funciona.</li><li>🗺️ <strong>Mapear.</strong> Ubicás la técnica en <strong>MITRE ATT&amp;CK</strong>, el catálogo público de tácticas y técnicas que usan los atacantes reales. Es el idioma común entre rojos y azules de todo el mundo.</li></ol>
+<p>Ejemplo, para que no quede en abstracto:</p>
+<ul><li>🔴 Probás miles de contraseñas contra un servidor SSH.</li><li>🔵 Abrís el SIEM y ves una lluvia de alertas de autenticación fallida.</li><li>🟣 Configurás que, después de cinco intentos fallidos, la IP quede bloqueada. Volvés a atacar. Bloqueado.</li><li>🗺️ Técnica T1110, <em>Brute Force</em>.</li></ul>
+<p>Ese ejercicio lo vas a hacer completo en el capítulo de contraseñas.</p>
+<h2>1.3 — Por qué púrpura</h2>
+<p>Porque es lo que el mercado está pidiendo y lo que menos gente sabe hacer bien.</p>
+<p>Hay muchos que saben correr herramientas de ataque. Hay muchos que saben mirar un tablero de alertas. Hay pocos que pueden decirte: "esta técnica la usa tal grupo, así se ejecuta, este es el evento que la delata y esta es la regla que la caza".</p>
+<p>Ese perfil sirve en cualquier lado:</p>
+<ul><li>En una consultora, haciendo pentesting con informes que el cliente puede aplicar.</li><li>En un SOC (<em>Security Operations Center</em>), escribiendo detecciones que funcionan de verdad.</li><li>En un red team, sabiendo exactamente qué ruido hacés y cómo evitarlo.</li><li>En bug bounty, entendiendo el impacto real de lo que encontrás.</li></ul>
+<p>Y hay algo más. Quien solo ataca, aprende a romper. Quien solo defiende, aprende a reaccionar. Quien hace las dos, aprende a entender.</p>
+<p>Buscadores de la verdad, que le dicen.</p>
+<hr>
+<h2>2.0 — La ley, sin abogados/as</h2>
+<p>No soy abogado y este libro no es asesoramiento legal. Pero hay cosas que tenés que saber antes de escribir tu primer comando.</p>
+<p><strong>Argentina.</strong> La Ley 26.388 de 2008 incorporó los delitos informáticos al Código Penal. El artículo 153 bis castiga a quien accede <em>a sabiendas</em> y <em>sin autorización</em> (o excediendo la que tiene) a un sistema o dato informático de acceso restringido. Si el sistema es del Estado, de un servicio público o financiero, la pena sube. El artículo 183 cubre el daño informático: alterar, borrar o inutilizar datos o sistemas.</p>
+<p><strong>España.</strong> El Código Penal castiga el acceso no autorizado en el artículo 197 bis. El 197 ter llega a castigar la producción o adquisición de herramientas pensadas para cometer esos delitos cuando ese es el fin.</p>
+<p><strong>México.</strong> El Código Penal Federal lo trata en los artículos 211 bis 1 al 211 bis 7, con penas más altas cuando el sistema es del Estado o de instituciones financieras.</p>
+<p>Además, Argentina y España adhieren al <strong>Convenio de Budapest</strong> sobre ciberdelito, que facilita que los países cooperen para perseguir estos delitos. Traducción: que el servidor esté en otro país no te protege.</p>
+<p>Las leyes cambian. Antes de trabajar profesionalmente, revisá el texto vigente en tu país.</p>
+<h2>2.1 — La regla que te mantiene fuera de la cárcel</h2>
+<p>Todo se reduce a esto:</p>
+<blockquote><p><strong>Si no tenés autorización por escrito de quien es dueño del sistema, no lo tocás.</strong></p></blockquote>
+<p>No el wifi del vecino "para ver si se puede". No la web de tu facultad "porque tenía un error obvio". No el sistema de tu laburo "porque el de sistemas no me da bola".</p>
+<p>Esto también vale para el lado azul. Monitorear tráfico o leer correos ajenos sin autorización es un delito, aunque lo hagas "para defender".</p>
+<p>En un trabajo real, esa autorización se llama <strong>alcance</strong> (<em>scope</em>) y <strong>reglas de enfrentamiento</strong> (<em>rules of engagement</em>). Es un documento firmado que dice:</p>
+<ul><li>Qué direcciones IP, dominios o aplicaciones entran.</li><li>Qué técnicas están permitidas (¿ingeniería social? ¿denegación de servicio? casi nunca).</li><li>En qué fechas y horarios.</li><li>Quién del equipo azul sabe del ejercicio y quién no.</li><li>A quién llamás si rompés algo.</li><li>Qué hacés con los datos que encuentres.</li></ul>
+<p>Si algo no está en el documento, no está permitido. Si te encontrás con algo fuera del alcance, frenás y preguntás.</p>
+<p>En el Anexo D vas a encontrar un modelo de autorización. Usalo como punto de partida, nunca sin revisarlo con un abogado.</p>
+<h2>2.2 — ¿Y entonces dónde practico?</h2>
+<p>En lugares hechos para eso:</p>
+<ul><li><strong>Tu propio laboratorio.</strong> Lo armamos en el capítulo 4, con atacante, víctimas y SIEM.</li><li><strong>Plataformas de práctica ofensiva.</strong> TryHackMe, HackTheBox, VulnHub, PortSwigger Web Security Academy.</li><li><strong>Plataformas de práctica defensiva.</strong> LetsDefend, CyberDefenders, Blue Team Labs Online: incidentes reales con logs reales para investigar.</li><li><strong>Programas de bug bounty</strong>, cuando ya tengas experiencia, respetando cada regla del programa.</li></ul>
+<p>Con eso tenés práctica para años, de los dos colores. No necesitás tocar nada ajeno. Nunca.</p>
+<hr>
+<h2>Reto del capítulo</h2>
+<ol><li>Entrá a <strong>attack.mitre.org</strong> y buscá la técnica <strong>T1110 – Brute Force</strong>. Leé la descripción y las subtécnicas.</li><li>Bajá hasta la sección <em>Detection</em> y anotá qué fuentes de datos (<em>data sources</em>) sugiere mirar.</li><li>Bajá hasta <em>Mitigations</em> y anotá dos.</li><li>Elegí un caso de la región que conozcas (un hackeo que haya salido en las noticias) y escribí en tres líneas: ¿qué pudo haber hecho el atacante?, ¿qué tendría que haber visto el defensor?, ¿qué habría que haber mejorado?</li></ol>
+<p>Acabás de hacer tu primer análisis purple. Sin tocar una sola tecla de ataque.</p>
+<hr>
+<details class="pista"><summary>¿Te trabaste? Ver la pista</summary><p>En T1110 vas a ver cuatro subtécnicas: adivinar contraseñas, crackearlas, rociarlas (<em>spraying</em>) y reutilizar credenciales filtradas (<em>credential stuffing</em>). En detección, la fuente estrella es la de autenticación de usuarios: intentos fallidos en serie. Entre las mitigaciones, el bloqueo de cuentas y la autenticación multifactor son las dos que más se citan.</p></details><h2>🧵 Hilo de cierre</h2>
+<blockquote><p><strong>1/</strong> Hola, amigo. Hacker no es sinónimo de delincuente. La diferencia entre un pentester y un criminal no es la herramienta. Es un papel firmado. 🧵👇</p>
+<p><strong>2/</strong> Mismo comando. Misma técnica. Mismo resultado. Con autorización es un trabajo. Sin ella, art. 153 bis del Código Penal.</p>
+<p><strong>3/</strong> "Lo hice con buena intención" no es una defensa. El sombrero gris, ante la ley, es negro.</p>
+<p><strong>4/</strong> Rojo ataca. Azul defiende. Durante años se trataron como enemigos y el atacante real se reía de los dos.</p>
+<p><strong>5/</strong> Purple team: atacás, mirás si te vieron, arreglás lo que no se vio, volvés a atacar. Hasta que te vean. 🟣</p>
+<p><strong>6/</strong> El que solo ataca aprende a romper. El que solo defiende aprende a reaccionar. El que hace las dos aprende a entender. 💀</p></blockquote></template>
+<template id="t-cap2"><header class="apertura"><p class="rotulo">Capítulo 2</p><h1>Ciberseguridad en serio</h1></header>
+<p>Hola, amigo.</p>
+<p>Hay una pregunta que casi nadie se hace antes de empezar: ¿qué estamos protegiendo, exactamente?</p>
+<p>"Los datos", dirás. Bien. ¿Cuáles? ¿De quién? ¿Contra qué? ¿Cuánto vale protegerlos? ¿Y cuánto cuesta no hacerlo?</p>
+<p>Un atacante tiene esas respuestas antes de tocar una tecla. El defensor que no las tiene juega a ciegas.</p>
+<p>Este capítulo es el mapa. Sin él, todo lo que viene después son herramientas sueltas.</p>
+<hr>
+<h2>0.0 — Qué vamos a entender</h2>
+<ol><li>Qué es una amenaza, una vulnerabilidad y un riesgo, y por qué no son lo mismo.</li><li>Quiénes atacan, por qué y con qué recursos.</li><li>La tríada CIA: el idioma con el que se mide todo daño.</li><li>Los principios y controles que usa cualquier defensa seria.</li><li>Las leyes, normas y marcos que vas a escuchar todo el tiempo.</li></ol>
+<hr>
+<h2>1.0 — Tres palabras que se usan mal</h2>
+<p><strong>Activo.</strong> Cualquier cosa que tenga valor para la organización. Una base de datos de clientes, un servidor, la reputación, la contraseña del administrador, el tiempo de funcionamiento de la web.</p>
+<p><strong>Vulnerabilidad.</strong> Una debilidad que puede ser aprovechada. Un software sin parchear, una contraseña débil, un empleado que no sabe reconocer un correo trucho, una puerta del datacenter que no cierra bien.</p>
+<p><strong>Amenaza.</strong> Algo o alguien que <em>podría</em> aprovechar esa debilidad. Un grupo de ransomware, un empleado resentido, un rayo que quema la fuente.</p>
+<p>Y la que las une:</p>
+<p><strong>Riesgo.</strong> La probabilidad de que una amenaza aproveche una vulnerabilidad, multiplicada por el impacto que tendría.</p>
+<pre><code>Riesgo ≈ Probabilidad × Impacto</code></pre>
+<p>No es una fórmula exacta. Es una forma de pensar.</p>
+<p>Un servidor de pruebas sin datos reales, con una vulnerabilidad crítica: riesgo bajo-medio. La base de datos de historias clínicas, con una vulnerabilidad media: riesgo alto.</p>
+<p>Fijate lo que pasa: la gravedad técnica no alcanza para decidir qué arreglar primero. El contexto manda.</p>
+<p>Por eso un buen informe no dice solamente "encontré esto". Dice "esto pone en riesgo aquello, y esto es lo que cuesta".</p>
+<h2>1.1 — Exploit, payload, 0-day</h2>
+<p>Ya que estamos, tres palabras que vas a leer en cada noticia:</p>
+<ul><li><strong>Exploit.</strong> El código o técnica que aprovecha una vulnerabilidad concreta.</li><li><strong>Payload.</strong> Lo que se ejecuta <em>después</em> de que el exploit funcionó: una shell, un ransomware, un programa espía.</li><li><strong>0-day</strong> (<em>zero-day</em>). Una vulnerabilidad que el fabricante todavía no conoce o no parcheó. Se llama así porque el defensor tuvo "cero días" para arreglarla.</li></ul>
+<p>Y una más, para que no te la vendan:</p>
+<ul><li><strong>CVE</strong> (<em>Common Vulnerabilities and Exposures</em>). El número de documento de una vulnerabilidad pública. Por ejemplo, <code>CVE-2021-44228</code> es Log4Shell. Cuando un escáner te dice "vulnerable a CVE-tal", buscás ese número y tenés toda la historia.</li><li><strong>CVSS.</strong> El puntaje de gravedad de 0 a 10 que acompaña a cada CVE. Útil, pero recordá 1.0: sin contexto, el puntaje miente.</li></ul>
+<hr>
+<h2>2.0 — Quién está del otro lado</h2>
+<p>No todos los atacantes son iguales. Conocerlos te dice qué esperar.</p>
+<table><thead><tr><th>Actor</th><th>Motivación</th><th>Recursos</th><th>Ejemplo típico</th></tr></thead><tbody><tr><td><strong>Oportunista</strong></td><td>Curiosidad, ego, plata fácil</td><td>Herramientas públicas, poco tiempo</td><td>Escanea Internet buscando lo que esté abierto</td></tr><tr><td><strong>Cibercrimen organizado</strong></td><td>Dinero</td><td>Mucho. Es una industria</td><td>Ransomware con afiliados, venta de bases de datos</td></tr><tr><td><strong>Hacktivista</strong></td><td>Ideología, protesta</td><td>Variables</td><td>Defacements, filtraciones, DDoS</td></tr><tr><td><strong>Insider</strong> (interno)</td><td>Venganza, dinero, error</td><td>Acceso legítimo</td><td>Empleado que se lleva la base de clientes</td></tr><tr><td><strong>Estado-nación / APT</strong></td><td>Espionaje, sabotaje, dinero</td><td>Enormes, paciencia de años</td><td>Grupos como Lazarus (Corea del Norte)</td></tr></tbody></table>
+<p><strong>APT</strong> significa <em>Advanced Persistent Threat</em>: avanzada, persistente, amenaza. Lo importante es la P. No entran, roban y se van. Se quedan meses sin hacer ruido.</p>
+<p>Fijate algo: el oportunista es el más común y el más fácil de frenar. La mayoría de los incidentes no requieren un genio. Requieren una puerta abierta.</p>
+<h2>2.1 — El cibercrimen es un negocio</h2>
+<p>Esto hay que entenderlo bien, porque cambia cómo defendés.</p>
+<p>El ransomware moderno funciona como una franquicia:</p>
+<ul><li>Un grupo desarrolla el malware y la infraestructura.</li><li>Afiliados lo alquilan y hacen los ataques.</li><li>Otros venden accesos iniciales a redes ya comprometidas (<em>initial access brokers</em>).</li><li>Otros negocian el rescate. Algunos tienen "atención al cliente".</li></ul>
+<p>Cada eslabón está especializado. Por eso son eficientes. Y por eso tu defensa no puede depender de que "a nosotros no nos van a elegir". No te eligen. Te encuentran.</p>
+<hr>
+<h2>3.0 — La tríada CIA</h2>
+<p>No, no esa CIA.</p>
+<p>Es el modelo que se usa para describir qué se rompe cuando hay un incidente. Por sus siglas en inglés:</p>
+<p>🔒 <strong>Confidencialidad</strong> (<em>Confidentiality</em>). Que la información solo la vea quien debe. Se rompe cuando: se filtra una base de datos, alguien lee correos ajenos, un empleado manda un archivo a quien no debía.</p>
+<p>✅ <strong>Integridad</strong> (<em>Integrity</em>). Que la información sea correcta y no haya sido alterada sin autorización. Se rompe cuando: alguien modifica un sueldo, cambia el CBU de un proveedor en una factura, altera un registro de auditoría para tapar sus huellas.</p>
+<p>🟢 <strong>Disponibilidad</strong> (<em>Availability</em>). Que la información y los sistemas estén accesibles cuando se necesitan. Se rompe cuando: el ransomware cifra todo, un DDoS tumba la web, se corta la luz del datacenter.</p>
+<p>Volvé al caso del capítulo 1, el de los sueldos de la PSA. Robaron datos personales: confidencialidad. Descontaron plata con conceptos falsos: integridad. Un solo incidente, dos patas de la tríada rotas.</p>
+<p>Cada vez que leas una noticia de seguridad, hacé el ejercicio: ¿qué pata se rompió?</p>
+<h2>3.1 — Las letras que se agregan</h2>
+<p>Con los años se sumaron conceptos al modelo. Los dos que más vas a ver:</p>
+<ul><li><strong>Autenticidad.</strong> Poder verificar que algo o alguien es quien dice ser.</li><li><strong>No repudio.</strong> Que quien hizo algo no pueda negar haberlo hecho. Las firmas digitales sirven para eso.</li></ul>
+<hr>
+<h2>4.0 — Principios que no se negocian</h2>
+<p>Estos principios aparecen en todos lados: en auditorías, en entrevistas de trabajo, en informes. Aprendelos de memoria.</p>
+<p><strong>Mínimo privilegio.</strong> Cada usuario, programa o sistema tiene solo los permisos que necesita para su tarea. Ni uno más. El contador no necesita ser administrador del dominio. El servidor web no necesita correr como root.</p>
+<p><strong>Defensa en profundidad.</strong> Nunca una sola capa. Firewall, más parches, más antivirus, más segmentación, más monitoreo, más copias de seguridad. Cuando una capa falla (y alguna va a fallar), la siguiente frena o, al menos, avisa.</p>
+<p><strong>Separación de funciones.</strong> Ninguna persona controla sola un proceso crítico de punta a punta. El que carga el pago no es el que lo aprueba.</p>
+<p><strong>Confianza cero</strong> (<em>zero trust</em>). No confiar en algo solo porque está "adentro" de la red. Cada acceso se verifica, cada vez. Antes la red se pensaba como un castillo: muralla fuerte, adentro todo permitido. Los atacantes aprendieron a entrar por la cocina.</p>
+<p><strong>Seguridad por defecto.</strong> Lo que sale de fábrica tiene que salir seguro. Contraseñas únicas, servicios innecesarios apagados.</p>
+<p><strong>Simplicidad.</strong> Lo que no entendés, no lo podés defender. Cada servicio, puerto o usuario de más es superficie de ataque.</p>
+<h2>4.1 — Tipos de controles</h2>
+<p>Un <strong>control</strong> es cualquier medida que reduce el riesgo. Se clasifican de dos formas.</p>
+<p><strong>Por su naturaleza:</strong></p>
+<table><thead><tr><th>Tipo</th><th>Qué es</th><th>Ejemplos</th></tr></thead><tbody><tr><td>Técnico (lógico)</td><td>Implementado con tecnología</td><td>Firewall, cifrado, MFA, EDR</td></tr><tr><td>Administrativo</td><td>Políticas y procesos</td><td>Política de contraseñas, capacitación, gestión de accesos</td></tr><tr><td>Físico</td><td>Protege el lugar y el hardware</td><td>Cerraduras, cámaras, control de acceso al datacenter</td></tr></tbody></table>
+<p><strong>Por su función:</strong></p>
+<table><thead><tr><th>Función</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Preventivo</td><td>Evita que pase</td><td>MFA, parches</td></tr><tr><td>Detectivo</td><td>Avisa que pasó o está pasando</td><td>SIEM, alertas, auditoría</td></tr><tr><td>Correctivo</td><td>Arregla después</td><td>Restaurar desde backup</td></tr><tr><td>Disuasivo</td><td>Desalienta al atacante</td><td>Carteles, avisos legales en el login</td></tr><tr><td>Compensatorio</td><td>Reemplaza a otro que no se puede aplicar</td><td>Aislar en una red aparte un sistema viejo que no se puede parchear</td></tr></tbody></table>
+<p>Ejercicio mental: un backup bien hecho, ¿qué tipo de control es? Técnico y correctivo. Y salva a más empresas del ransomware que cualquier antivirus.</p>
+<hr>
+<h2>5.0 — Leyes, normas y marcos</h2>
+<p>Esto suena a aburrido. Es lo que paga los sueldos de la industria.</p>
+<p>Las empresas no invierten en seguridad porque les guste. Invierten porque una ley, un cliente o un auditor se lo exige. Saber de qué hablan te pone en otra liga.</p>
+<h2>5.1 — Leyes de datos personales</h2>
+<ul><li><strong>Argentina.</strong> Ley 25.326 de Protección de Datos Personales. La autoridad de control es la Agencia de Acceso a la Información Pública (AAIP).</li><li><strong>España y toda la Unión Europea.</strong> RGPD (Reglamento General de Protección de Datos), complementado en España por la LOPDGDD. Obliga a notificar ciertas brechas a la autoridad en 72 horas.</li><li><strong>México.</strong> Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</li></ul>
+<p>Lo que tienen en común: si tratás datos personales, sos responsable de protegerlos. Y en un pentest, vas a ver muchos. Tratarlos con cuidado es parte del trabajo.</p>
+<h2>5.2 — Normas y marcos</h2>
+<p><strong>ISO/IEC 27001.</strong> La norma internacional para un sistema de gestión de seguridad de la información (SGSI). Una empresa puede certificarla. Si un cliente grande te pregunta "¿están certificados?", casi siempre habla de esta.</p>
+<p><strong>NIST Cybersecurity Framework (CSF).</strong> Marco del instituto de estándares de EE.UU., usado en todo el mundo. Su versión 2.0 organiza la seguridad en seis funciones:</p>
+<pre><code>GOBERNAR → IDENTIFICAR → PROTEGER → DETECTAR → RESPONDER → RECUPERAR</code></pre>
+<p><strong>PCI DSS.</strong> Obligatoria para quien procesa tarjetas de pago. Exige, entre otras cosas, pruebas de penetración periódicas. Mucho trabajo de pentesting nace de acá.</p>
+<p><strong>MITRE ATT&amp;CK.</strong> No es una norma: es el catálogo de tácticas y técnicas de atacantes reales que ya conociste en el capítulo 1. Es la base de este libro.</p>
+<p><strong>OWASP.</strong> Comunidad abierta dedicada a la seguridad de aplicaciones. Su <strong>Top 10</strong> es la lista de los riesgos web más críticos, y la vas a usar en toda la Parte 4.</p>
+<p><strong>CIS Controls y CIS Benchmarks.</strong> Listas concretas y priorizadas de qué configurar para endurecer (<em>hardening</em>) sistemas. Si alguna vez te preguntan "¿cómo aseguro este Windows Server?", un benchmark de CIS es un gran punto de partida.</p>
+<h2>5.3 — Tipos de pruebas que vas a hacer</h2>
+<p>Para cerrar, el vocabulario de la profesión:</p>
+<ul><li><strong>Escaneo de vulnerabilidades.</strong> Automático, amplio, superficial. Encuentra candidatos.</li><li><strong>Pentest</strong> (prueba de penetración). Manual, profundo, con alcance acotado. Confirma qué se puede explotar y hasta dónde llega.</li><li><strong>Red team.</strong> Simula un adversario real con un objetivo (por ejemplo, "llegar a la base de sueldos"), sin que el blue team sepa cuándo ni por dónde.</li><li><strong>Purple team.</strong> Rojo y azul trabajando juntos para mejorar la detección. Lo que hacemos en este libro.</li></ul>
+<p>Y según cuánto sabés del objetivo al empezar:</p>
+<ul><li><strong>Caja negra.</strong> No te dan información. Empezás como un atacante externo.</li><li><strong>Caja gris.</strong> Te dan algo: un usuario común, documentación parcial.</li><li><strong>Caja blanca.</strong> Te dan todo: código, diagramas, credenciales. Encuentra más en menos tiempo.</li></ul>
+<hr>
+<h2>Reto del capítulo</h2>
+<ol><li>Elegí un incidente real reciente de tu país (buscá en las noticias).</li><li>Respondé en una tabla:</li></ol>
+<ul><li>¿Qué activo se afectó?</li><li>¿Qué tipo de actor parece haber sido?</li><li>¿Qué patas de la tríada CIA se rompieron?</li><li>Nombrá un control preventivo, uno detectivo y uno correctivo que habrían ayudado.</li></ul>
+<ol start="3"><li>Bonus: entrá a nvd.nist.gov, buscá <code>CVE-2021-44228</code> y anotá su puntaje CVSS y por qué creés que es tan alto.</li></ol>
+<hr>
+<details class="pista"><summary>¿Te trabaste? Ver la pista</summary><p><code>CVE-2021-44228</code> es Log4Shell y tiene CVSS 10.0, el máximo. La razón: se explota por red, sin autenticación, sin interacción del usuario, con un texto que llega a cualquier log, y termina en ejecución de código. Y Log4j estaba en todas partes.</p></details><h2>🧵 Hilo de cierre</h2>
+<blockquote><p><strong>1/</strong> Hola, amigo. Antes de aprender a atacar, aprendé a contestar: ¿qué estoy protegiendo, de quién y cuánto vale? 🧵👇</p>
+<p><strong>2/</strong> Vulnerabilidad: la puerta mal cerrada. Amenaza: el que podría entrar. Riesgo: qué tan probable es, y cuánto duele si pasa.</p>
+<p><strong>3/</strong> La gravedad técnica no decide qué arreglar primero. El contexto decide. Un 9.8 en un servidor de pruebas vacío puede esperar.</p>
+<p><strong>4/</strong> Confidencialidad, integridad, disponibilidad. Cada incidente rompe al menos una. El caso de los sueldos de la PSA rompió dos.</p>
+<p><strong>5/</strong> El ransomware no es un pibe en un sótano. Es una franquicia con afiliados, brokers y atención al cliente. No te eligen. Te encuentran.</p>
+<p><strong>6/</strong> Mínimo privilegio. Defensa en profundidad. Backups que funcionan. Aburrido. Salva empresas. 💀</p></blockquote></template>
+
+<script src="../assets/config.js?v=4"></script>
+<script src="../assets/datos.js?v=4"></script>
+<script src="../assets/lector.js?v=4"></script>
+</body>
+</html>
