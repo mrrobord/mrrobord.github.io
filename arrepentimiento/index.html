@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://avncnifhsdsortxhxbbf.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Botón de arrepentimiento — Hola, amigo</title>
+<meta name="description" content="Pedí la revocación de tu compra. Sin cuenta.">
+<meta name="theme-color" content="#03070e">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/paginas.css?v=1">
+</head><body>
+<nav class="arriba"><a href="/"><span class="r">←</span> Hola, amigo</a></nav>
+<main>
+<h1>Botón de arrepentimiento</h1>
+<p class="bajada">Pedí la revocación de tu compra. Sin cuenta.</p>
+
+<p>Completá tu email (el de la cuenta con la que compraste) y tocá el botón. Te damos un <b>código de trámite</b> en el momento y revisamos tu pedido.</p>
+<p>El libro es contenido digital de acceso inmediato: la devolución corresponde dentro de los 10 días corridos <b>si todavía no abriste el libro completo</b>, como aceptaste al comprar (artículo 1116 del Código Civil y Comercial). Mirá el punto 7 de los <a href="/terminos/#arrepentimiento">Términos</a>.</p>
+<form class="caja" id="arrep">
+  <label>Email de la compra <input id="a-email" type="email" required autocomplete="email" maxlength="200" placeholder="tu@email.com"></label>
+  <label>Número de operación de Mercado Pago (opcional) <input id="a-op" inputmode="numeric" maxlength="40" placeholder="Ej.: 1234567890"></label>
+  <label>Algo que quieras contarnos (opcional) <textarea id="a-detalle" maxlength="800"></textarea></label>
+  <button type="submit">Pedir la revocación</button>
+  <div id="a-res" aria-live="polite"></div>
+</form>
+<p class="chico">Guardá el código: es tu comprobante. Si tenés dudas, escribí a <a href="mailto:soporte@mrrobord.com">soporte@mrrobord.com</a> con ese código.</p>
+<p class="chico">Este botón cumple con la Resolución 424/2020 de la Secretaría de Comercio Interior y el artículo 34 de la Ley 24.240.</p>
+
+</main>
+<footer class="pie">
+  <a href="/">Inicio</a><a href="/ayuda/">Ayuda</a><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a>
+  <a href="/arrepentimiento/">Botón de arrepentimiento</a><a href="/seguridad/">Seguridad</a>
+  <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" rel="noopener">Defensa de las y los consumidores. Para reclamos ingrese aquí</a>
+</footer>
+<script src="../assets/config.js?v=8"></script>
+<script>
+(function () {
+  const C = window.CONFIG || {}, f = document.getElementById("arrep"), res = document.getElementById("a-res");
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const b = f.querySelector("button"); b.disabled = true; res.textContent = "Enviando…";
+    const email = document.getElementById("a-email").value.trim();
+    const op = document.getElementById("a-op").value.trim(), det = document.getElementById("a-detalle").value.trim();
+    const detalle = (op ? "Operación MP: " + op + ". " : "") + det;
+    try {
+      const r = await fetch(C.SUPABASE_URL + "/rest/v1/rpc/pedir_arrepentimiento", {
+        method: "POST",
+        headers: { apikey: C.SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_email: email, p_detalle: detalle }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.message || "No se pudo registrar el pedido.");
+      res.className = "resultado";
+      res.innerHTML = "Pedido registrado. Tu código de trámite es<br><b>" + esc(j) + "</b><br><small>Guardalo. Te vamos a escribir a " + esc(email) + ".</small>";
+      f.querySelectorAll("input,textarea").forEach((x) => (x.disabled = true));
+    } catch (err) {
+      res.className = ""; res.textContent = (err.message || "No se pudo registrar el pedido.") + " Si sigue fallando, escribí a soporte@mrrobord.com.";
+      b.disabled = false;
+    }
+  });
+})();
+</script>
+</body></html>

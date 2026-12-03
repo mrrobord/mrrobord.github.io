@@ -81,3 +81,4 @@ h2{font-family:var(--display);font-weight:400;color:var(--rojo);font-size:clamp(
   .parte ol{padding-left:0;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+.pie .legales{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em 1.2em;margin:.8em 0;}

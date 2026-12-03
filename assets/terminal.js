@@ -39,7 +39,7 @@
     leer() { linea("abriendo el prólogo...", "tenue"); setTimeout(() => (location.href = "leer/"), reducir ? 0 : 500); },
     indice() { ir("#indice"); },
     comprar() {
-      if (CFG.PAGO_URL) { linea("abriendo el pago...", "tenue"); setTimeout(() => (location.href = CFG.PAGO_URL), 500); }
+      if (CFG.VENTA) { linea("abriendo el pago...", "tenue"); setTimeout(() => (location.href = "leer/?comprar=1"), 500); }
       else { linea("la venta abre muy pronto. Mientras tanto, <a href=\"leer/\">leé el prólogo</a>."); ir("#comprar"); }
     },
     whoami() { linea("invitado. Por ahora."); },
@@ -104,9 +104,9 @@
   }
 
   // compra
-  if (CFG.PAGO_URL) {
+  if (CFG.VENTA) {
     const b = document.querySelector("[data-pago]");
-    b.href = CFG.PAGO_URL; b.textContent = "Comprar"; b.removeAttribute("aria-disabled");
+    b.href = "leer/?comprar=1"; b.textContent = "Comprar"; b.removeAttribute("aria-disabled");
   }
   const pr = document.querySelector("[data-precio]");
   if (CFG.PRECIO_LANZAMIENTO && CFG.PRECIO_LISTA)

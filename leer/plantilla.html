@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Leer — Hola, amigo</title>
-<meta name="description" content="Leé gratis el prólogo y los primeros capítulos de Hola, amigo: un libro de seguridad ofensiva y defensiva.">
+<meta name="description" content="Leé Hola, amigo: un libro de seguridad ofensiva y defensiva. El prólogo y los primeros capítulos son gratis.">
 <meta name="theme-color" content="#03070e">
 <meta property="og:title" content="Hola, amigo — leé el prólogo gratis">
 <meta property="og:image" content="https://mrrobord.github.io/assets/img/social.jpg">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/lector.css?v=5">
+<link rel="stylesheet" href="../assets/lector.css?v=10">
 <script>try{var t=localStorage.getItem("ha-tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="noche";}catch(e){}</script>
 </head>
 <body>
@@ -21,6 +21,8 @@
   <button class="icono" id="b-indice" aria-controls="indice" aria-expanded="false">Índice</button>
   <a href="../" title="Volver al inicio">HOLA, AMIGO:</a>
   <span class="titulo" id="titulo"></span>
+  <button class="icono" id="b-buscar" aria-controls="buscar" aria-expanded="false" aria-label="Buscar en el libro" title="Buscar (Ctrl+F)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="icono" id="b-marcar" aria-pressed="false" aria-label="Marcar esta página" title="Marcar esta página"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <button class="icono" id="b-ajustes" aria-controls="ajustes" aria-expanded="false" aria-label="Tamaño de letra y tema">Aa</button>
 </header>
 
@@ -30,7 +32,7 @@
     <div class="vista"><div class="flujo" id="flujo"></div></div>
     <div class="folio" aria-hidden="true"><span id="fol1"></span><span id="fol2"></span></div>
   </div>
-  <div class="ayuda" id="ayuda">Tocá los bordes o deslizá para pasar la página</div>
+  <div class="ayuda" id="ayuda">Tocá los bordes o deslizá para pasar la página. Seleccioná texto para subrayar.</div>
 </main>
 
 <footer class="pie">
@@ -43,23 +45,77 @@
 <div class="velo" id="velo"></div>
 <aside class="panel" id="indice" aria-label="Índice" hidden>
   <button class="icono cerrar" data-cerrar>Cerrar</button>
-  <h2>Índice</h2>
+  <div class="pestanas" role="tablist">
+    <button role="tab" data-pestana="lista" aria-selected="true">Capítulos</button>
+    <button role="tab" data-pestana="marcas" aria-selected="false">Tus marcas</button>
+  </div>
   <div id="lista"></div>
+  <div id="marcas" hidden></div>
+</aside>
+<aside class="panel der" id="buscar" aria-label="Buscar en el libro" hidden>
+  <button class="icono cerrar" data-cerrar>Cerrar</button>
+  <h2>Buscar</h2>
+  <input id="q" type="search" placeholder="Ej.: nmap, sudo, phishing…" autocomplete="off" spellcheck="false" aria-label="Buscar en el libro">
+  <div id="resultados" aria-live="polite"></div>
 </aside>
 <aside class="panel der" id="ajustes" aria-label="Ajustes de lectura" hidden>
   <button class="icono cerrar" data-cerrar>Cerrar</button>
+  <h2>Tu cuenta</h2>
+  <div id="cuenta">
+    <div id="cuenta-fuera">
+      <p class="nota-p">Entrá con tu email y te mandamos un link para abrir sesión, sin contraseña. Tus subrayados y notas te siguen en cualquier dispositivo.</p>
+      <form id="form-entrar" class="entrar"><input id="email" type="email" required autocomplete="email" placeholder="tu@email.com" aria-label="Tu email"><button type="submit">Mandame el link</button></form>
+      <p class="nota-p" id="entrar-msj" aria-live="polite"></p>
+      <form id="form-codigo" class="entrar" hidden>
+        <p class="nota-p">¿Abriste el mail en otro dispositivo? Escribí acá el código que viene en el mail.</p>
+        <input id="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456" aria-label="Código del mail">
+        <button type="submit">Entrar con el código</button>
+      </form>
+    </div>
+    <div id="cuenta-dentro" hidden>
+      <p>Entraste como <b id="cuenta-email"></b></p>
+      <p class="nota-p" id="cuenta-estado"></p>
+      <div class="fila"><button id="salir">Salir</button></div>
+    </div>
+  </div>
   <h2>Lectura</h2>
   <p>Tamaño de letra</p>
   <div class="fila"><button id="menos" aria-label="Achicar letra">A−</button><button id="mas" aria-label="Agrandar letra">A+</button></div>
   <p>Tema</p>
   <div class="fila"><button data-tema="papel" aria-pressed="false">Papel</button><button data-tema="noche" aria-pressed="false">Noche</button></div>
-  <p style="color:#7f97b4">Teclado: ← → o espacio para pasar página.</p>
+  <p style="color:#7f97b4">Teclado: ← → o espacio para pasar página. Ctrl+F para buscar.</p>
+  <div id="prueba" hidden>
+    <p class="parte">Modo de prueba (solo en tu compu)</p>
+    <div class="fila col"><button data-modo="real">Cuenta real (Supabase)</button><button data-modo="visitante">Visitante sin cuenta</button><button data-modo="cuenta">Con cuenta, sin compra</button><button data-modo="lector">Compró el libro</button></div>
+  </div>
+  <nav class="legales" aria-label="Ayuda y legales">
+    <a href="../ayuda/">Ayuda</a><a href="../terminos/">Términos</a><a href="../privacidad/">Privacidad</a><a href="../arrepentimiento/">Botón de arrepentimiento</a><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" rel="noopener">Defensa del consumidor</a>
+  </nav>
 </aside>
+
+<div class="herr" id="herr" role="toolbar" aria-label="Texto seleccionado" hidden>
+  <button data-accion="subrayar">Subrayar</button><button data-accion="nota">Nota</button><button data-accion="copiar">Copiar</button>
+</div>
+<div class="pop" id="pop" hidden>
+  <p id="pop-nota"></p>
+  <div><button data-accion="editar">Nota</button><button data-accion="borrar">Borrar subrayado</button></div>
+</div>
+<dialog class="dlg" id="dlg-nota" aria-labelledby="nota-tit">
+  <form method="dialog">
+    <h2 id="nota-tit">Tu nota</h2>
+    <blockquote id="nota-cita"></blockquote>
+    <textarea id="nota-texto" rows="5" placeholder="Escribí lo que quieras recordar…"></textarea>
+    <div class="fila"><button id="nota-borrar" class="peligro">Borrar</button><span></span><button id="nota-cancelar">Cancelar</button><button id="nota-guardar" class="ok">Guardar</button></div>
+  </form>
+</dialog>
+<div class="aviso" id="aviso" role="status"></div>
 
 <!--CAPITULOS-->
 
-<script src="../assets/config.js?v=5"></script>
-<script src="../assets/datos.js?v=5"></script>
-<script src="../assets/lector.js?v=5"></script>
+<script src="../assets/config.js?v=8"></script>
+<script src="../assets/datos.js?v=6"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/fuente.js?v=8"></script>
+<script src="../assets/lector.js?v=11"></script>
 </body>
 </html>
