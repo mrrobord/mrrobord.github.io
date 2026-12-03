@@ -101,6 +101,12 @@ window.FUENTE = (function () {
     }
     return data; // { url } o { ya: true }
   }
+  // Canjear un link de regalo: la base agrega este email a las cortesías (una vez por código).
+  async function canjearRegalo(codigo) {
+    if (!sb || !ses) throw new Error("Entrá con tu email primero.");
+    const { error } = await sb.rpc("canjear_regalo", { p_codigo: codigo });
+    if (error) throw new Error(error.message);
+  }
   // Después de pagar: ¿ya llegó el aviso de Mercado Pago?
   async function revisarCompra() {
     if (!sb || !ses || simulado()) return acceso;
@@ -137,5 +143,5 @@ window.FUENTE = (function () {
     }, 1500);
   }
 
-  return { local, modoPrueba, listo, sesion, tieneAcceso, esLibre, seccion, textosParaBuscar, entrar, entrarConCodigo, salir, comprar, revisarCompra, traerDatos, guardarDatos, activo: !!sb };
+  return { local, modoPrueba, listo, sesion, tieneAcceso, esLibre, seccion, textosParaBuscar, entrar, entrarConCodigo, salir, comprar, revisarCompra, canjearRegalo, traerDatos, guardarDatos, activo: !!sb };
 })();

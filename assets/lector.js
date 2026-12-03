@@ -545,6 +545,25 @@
   function aviso(t, ms = 1600) { const a = $("aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(tAv); if (ms) tAv = setTimeout(() => a.classList.remove("on"), ms); }
 
   // ---------- compra ----------
+  // Link de regalo (?regalo=HA-XXXX-XXXX-XXXX): el libro queda en la cuenta del email con el que entre quien lo abre.
+  async function recibirRegalo(codigo) {
+    if (!F.activo) return;
+    if (!F.sesion()) {
+      abrir("ajustes");
+      $("entrar-msj").textContent = "Te regalaron el libro completo. Dejá tu email (el que quieras): te llega un link y un código, y el libro queda en tu cuenta.";
+      $("email").focus();
+      return;
+    }
+    try {
+      await F.canjearRegalo(codigo);
+      try { localStorage.removeItem("ha-regalo"); } catch {}
+      aviso("Hola, amigo. El libro es tuyo. Abriéndolo…", 0);
+      setTimeout(() => location.reload(), 1200);
+    } catch (e) {
+      try { localStorage.removeItem("ha-regalo"); } catch {}
+      aviso(e.message || "No se pudo abrir el regalo.", 5000);
+    }
+  }
   // Antes de pagar: aceptar que es contenido digital de acceso inmediato (sin devolución una vez abierto).
   function aceptoDigital() { try { return localStorage.getItem("ha-acepto") === "1"; } catch { return false; } }
   async function iniciarCompra(boton) {
@@ -652,7 +671,14 @@
     else if (g && existe(g.id)) await irA(g.id, g.frac);
     else await cargar(0, 0);
     const q = new URLSearchParams(location.search);
-    if (q.get("pago")) volvioDelPago(q.get("pago"));
+    if (q.get("regalo")) {
+      try { localStorage.setItem("ha-regalo", q.get("regalo").trim().slice(0, 40)); } catch {}
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    let regalo = null; try { regalo = localStorage.getItem("ha-regalo"); } catch {}
+    if (regalo && F.tieneAcceso()) { try { localStorage.removeItem("ha-regalo"); } catch {} regalo = null; }
+    if (regalo) recibirRegalo(regalo);
+    else if (q.get("pago")) volvioDelPago(q.get("pago"));
     else if (!F.tieneAcceso() && ventaAbierta() && (q.has("comprar") || (F.sesion() && localStorage.getItem("ha-comprar")))) {
       if (q.has("comprar")) history.replaceState(null, "", location.pathname + location.hash);
       iniciarCompra();
