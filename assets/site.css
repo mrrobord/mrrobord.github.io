@@ -82,3 +82,6 @@ h2{font-family:var(--display);font-weight:400;color:var(--rojo);font-size:clamp(
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 .pie .legales{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em 1.2em;margin:.8em 0;}
+
+/* aviso de actualización (temporal) */
+.actualizando{margin:0;padding:8px 14px;background:#1a0f26;border-bottom:1px solid #6B2E91;color:#e6d6f5;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.4;text-align:center;}
