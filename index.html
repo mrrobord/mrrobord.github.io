@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body>
 <!-- TODO: sacar /robots.txt antes de publicar. -->
@@ -66,6 +66,16 @@
         <p>El libro completo para leer acá, en el celu o la compu: subrayás, anotás y seguís donde dejaste. Las actualizaciones vienen incluidas.</p>
         <p class="precio" data-precio>Precio de lanzamiento: muy pronto</p>
         <a class="boton" data-pago href="#comprar" aria-disabled="true">Muy pronto</a>
+        <form class="aviso" data-aviso hidden novalidate>
+          <label for="aviso-mail">Dejá tu mail y te aviso el día que abre la venta, con el precio de lanzamiento.</label>
+          <div class="aviso-fila">
+            <input id="aviso-mail" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@mail.com">
+            <button type="submit">Avisame</button>
+          </div>
+          <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="aviso-estado" role="status" aria-live="polite"></p>
+          <p class="chico">Un solo mail, el día del lanzamiento. Nada más. <a href="privacidad/">Privacidad</a></p>
+        </form>
       </article>
       <article class="opcion">
         <h3>Tapa dura</h3>
@@ -87,6 +97,6 @@
 <script src="assets/config.js?v=9"></script>
 <script src="assets/datos.js?v=6"></script>
 <script src="assets/binario.js?v=6"></script>
-<script src="assets/terminal.js?v=7"></script>
+<script src="assets/terminal.js?v=8"></script>
 </body>
 </html>

@@ -85,3 +85,16 @@ h2{font-family:var(--display);font-weight:400;color:var(--rojo);font-size:clamp(
 
 /* aviso de actualización (temporal) */
 .actualizando{margin:0;padding:8px 14px;background:#1a0f26;border-bottom:1px solid #6B2E91;color:#e6d6f5;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.4;text-align:center;}
+
+/* ---------- lista de aviso ---------- */
+.aviso{margin-top:1.1em;padding-top:1em;border-top:1px dashed #23406a;}
+.aviso label{display:block;font-size:.95rem;margin-bottom:.5em;}
+.aviso-fila{display:flex;gap:8px;}
+.aviso input[type=email]{flex:1;min-width:0;font-family:var(--mono);font-size:.9rem;color:var(--claro);background:#06101f;
+  border:1px solid #2f5487;border-radius:6px;padding:.65em .8em;}
+.aviso input[type=email]:focus{outline:none;border-color:var(--rojo);}
+.aviso button{font-family:var(--mono);font-size:.9rem;color:#fff;background:var(--rojo);border:0;border-radius:6px;padding:.65em 1.1em;cursor:pointer;}
+.aviso button:disabled{opacity:.6;cursor:default;}
+.aviso .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.aviso-estado{font-family:var(--mono);font-size:.82rem !important;min-height:1.3em;margin:.5em 0 0 !important;color:var(--tenue);}
+.aviso-estado.bien{color:#7fd88f;} .aviso-estado.mal{color:#ff8a80;}

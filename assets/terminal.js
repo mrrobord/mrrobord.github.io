@@ -113,6 +113,38 @@
     pr.innerHTML = `<s>${CFG.PRECIO_LISTA}</s> <b class="lanz">${CFG.PRECIO_LANZAMIENTO}</b> precio de lanzamiento`;
   else if (CFG.PRECIO_LISTA) pr.innerHTML = `<b class="lanz">${CFG.PRECIO_LISTA}</b>`;
 
+  // lista de aviso (solo mientras la venta no abre)
+  const fa = document.querySelector("[data-aviso]");
+  if (fa && !CFG.VENTA && CFG.SUPABASE_URL && CFG.SUPABASE_KEY) {
+    fa.hidden = false;
+    const est = fa.querySelector(".aviso-estado");
+    const inp = fa.querySelector("input[type=email]");
+    const btn = fa.querySelector("button");
+    fa.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (fa.web.value) return; // trampa para bots
+      const email = inp.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) {
+        est.textContent = "Ese mail no parece válido. Revisalo."; est.className = "aviso-estado mal"; inp.focus(); return;
+      }
+      btn.disabled = true; est.textContent = "Anotando..."; est.className = "aviso-estado";
+      try {
+        const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/avisos", {
+          method: "POST",
+          headers: { apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + CFG.SUPABASE_KEY,
+                     "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({ email, origen: (new URLSearchParams(location.search).get("ref") || "web").slice(0, 40) })
+        });
+        if (r.ok || r.status === 409) {
+          est.textContent = "Listo, estás en la lista. Te escribo el día que abre la venta."; est.className = "aviso-estado bien";
+          inp.value = ""; inp.disabled = true;
+        } else throw new Error(r.status);
+      } catch (e) {
+        est.textContent = "No se pudo anotar. Probá de nuevo en un rato."; est.className = "aviso-estado mal"; btn.disabled = false;
+      }
+    });
+  }
+
   // para los que abren la consola
   console.log("%cHola, amigo.", "font:700 22px monospace;color:#E4231F");
   console.log("%cSi abriste la consola, vas bien. Ahora mirá el código fuente: ahí no hay nada escondido. Casi.", "font:13px monospace;color:#8ea6c2");
