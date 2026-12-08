@@ -7,7 +7,7 @@
 <meta name="description" content="Leé Hola, amigo: un libro de seguridad ofensiva y defensiva. El prólogo y los primeros capítulos son gratis.">
 <meta name="theme-color" content="#03070e">
 <meta property="og:title" content="Hola, amigo — leé el prólogo gratis">
-<meta property="og:image" content="https://mrrobord.github.io/assets/img/social.jpg">
+<meta property="og:image" content="https://mrrobord.com/assets/img/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,6 @@
 </head>
 <body>
 <header class="barra">
-  <p class="actualizando" role="status">Estamos actualizando la página del libro. Si ves algo raro, volvé a cargar en un rato.</p>
   <button class="icono" id="b-indice" aria-controls="indice" aria-expanded="false">Índice</button>
   <a href="../" title="Volver al inicio">HOLA, AMIGO:</a>
   <span class="titulo" id="titulo"></span>
@@ -195,7 +194,7 @@
 <ol><li>🔴 <strong>Atacar.</strong> Ejecutás la técnica en tu laboratorio y entendés por qué funciona.</li><li>🔵 <strong>Ver.</strong> Buscás la huella que dejó: un log, un paquete, una alerta. O descubrís que no dejó ninguna, que es todavía más importante.</li><li>🟣 <strong>Mejorar.</strong> Escribís la regla de detección o aplicás la mitigación. Volvés a atacar. Comprobás que ahora se ve, o que ahora no funciona.</li><li>🗺️ <strong>Mapear.</strong> Ubicás la técnica en <strong>MITRE ATT&amp;CK</strong>, el catálogo público de tácticas y técnicas que usan los atacantes reales. Es el idioma común entre rojos y azules de todo el mundo.</li></ol>
 <p>Ejemplo, para que no quede en abstracto:</p>
 <ul><li>🔴 Probás miles de contraseñas contra un servidor SSH.</li><li>🔵 Abrís el SIEM y ves una lluvia de alertas de autenticación fallida.</li><li>🟣 Configurás que, después de cinco intentos fallidos, la IP quede bloqueada. Volvés a atacar. Bloqueado.</li><li>🗺️ Técnica T1110, <em>Brute Force</em>.</li></ul>
-<p>Ese ejercicio lo vas a hacer completo en el capítulo de contraseñas.</p>
+<p>Ese ejercicio lo vas a retomar en el capítulo de contraseñas.</p>
 <h2>1.3 — Por qué púrpura</h2>
 <p>Porque es lo que el mercado está pidiendo y lo que menos gente sabe hacer bien.</p>
 <p>Hay muchos que saben correr herramientas de ataque. Hay muchos que saben mirar un tablero de alertas. Hay pocos que pueden decirte: "esta técnica la usa tal grupo, así se ejecuta, este es el evento que la delata y esta es la regla que la caza".</p>
@@ -226,10 +225,10 @@
 <p>Con eso tenés práctica para años, de los dos colores. No necesitás tocar nada ajeno. Nunca.</p>
 <hr>
 <h2>Reto del capítulo</h2>
-<ol><li>Entrá a <strong>attack.mitre.org</strong> y buscá la técnica <strong>T1110 – Brute Force</strong>. Leé la descripción y las subtécnicas.</li><li>Bajá hasta la sección <em>Detection</em> y anotá qué fuentes de datos (<em>data sources</em>) sugiere mirar.</li><li>Bajá hasta <em>Mitigations</em> y anotá dos.</li><li>Elegí un caso de la región que conozcas (un hackeo que haya salido en las noticias) y escribí en tres líneas: ¿qué pudo haber hecho el atacante?, ¿qué tendría que haber visto el defensor?, ¿qué habría que haber mejorado?</li></ol>
+<ol><li>Entrá a <strong>attack.mitre.org</strong> y buscá la técnica <strong>T1110 – Brute Force</strong>. Leé la descripción y las subtécnicas.</li><li>Bajá hasta la sección <em>Detection Strategy</em> y anotá qué analíticas (<em>analytics</em>) propone y qué registros sugiere mirar.</li><li>Bajá hasta <em>Mitigations</em> y anotá dos.</li><li>Elegí un caso de la región que conozcas (un hackeo que haya salido en las noticias) y escribí en tres líneas: ¿qué pudo haber hecho el atacante?, ¿qué tendría que haber visto el defensor?, ¿qué habría que haber mejorado?</li></ol>
 <p>Acabás de hacer tu primer análisis purple. Sin tocar una sola tecla de ataque.</p>
 <hr>
-<details class="pista"><summary>¿Te trabaste? Ver la pista</summary><p>En T1110 vas a ver cuatro subtécnicas: adivinar contraseñas, crackearlas, rociarlas (<em>spraying</em>) y reutilizar credenciales filtradas (<em>credential stuffing</em>). En detección, la fuente estrella es la de autenticación de usuarios: intentos fallidos en serie. Entre las mitigaciones, el bloqueo de cuentas y la autenticación multifactor son las dos que más se citan.</p></details><h2>🧵 Hilo de cierre</h2>
+<details class="pista"><summary>¿Te trabaste? Ver la pista</summary><p>En T1110 vas a ver cuatro subtécnicas: adivinar contraseñas, crackearlas, rociarlas (<em>spraying</em>) y reutilizar credenciales filtradas (<em>credential stuffing</em>). En <em>Detection Strategy</em>, las analíticas giran alrededor de los registros de autenticación: intentos fallidos en serie. Entre las mitigaciones, el bloqueo de cuentas y la autenticación multifactor son las dos que más se citan.</p></details><h2>🧵 Hilo de cierre</h2>
 <blockquote><p><strong>1/</strong> Hola, amigo. Hacker no es sinónimo de delincuente. La diferencia entre un pentester y un criminal no es la herramienta. Es un papel firmado. 🧵👇</p>
 <p><strong>2/</strong> Mismo comando. Misma técnica. Mismo resultado. Con autorización es un trabajo. Sin ella, art. 153 bis del Código Penal.</p>
 <p><strong>3/</strong> "Lo hice con buena intención" no es una defensa. El sombrero gris, ante la ley, es negro.</p>
@@ -260,12 +259,12 @@
 <h2>1.1 — Exploit, payload, 0-day</h2>
 <p>Ya que estamos, tres palabras que vas a leer en cada noticia:</p>
 <ul><li><strong>Exploit.</strong> El código o técnica que aprovecha una vulnerabilidad concreta.</li><li><strong>Payload.</strong> Lo que se ejecuta <em>después</em> de que el exploit funcionó: una shell, un ransomware, un programa espía.</li><li><strong>0-day</strong> (<em>zero-day</em>). Una vulnerabilidad que el fabricante todavía no conoce o no parcheó. Se llama así porque el defensor tuvo "cero días" para arreglarla.</li></ul>
-<p>Y una más, para que no te la vendan:</p>
-<ul><li><strong>CVE</strong> (<em>Common Vulnerabilities and Exposures</em>). El número de documento de una vulnerabilidad pública. Por ejemplo, <code>CVE-2021-44228</code> es Log4Shell. Cuando un escáner te dice "vulnerable a CVE-tal", buscás ese número y tenés toda la historia.</li><li><strong>CVSS.</strong> El puntaje de gravedad de 0 a 10 que acompaña a cada CVE. Útil, pero recordá 1.0: sin contexto, el puntaje miente.</li></ul>
+<p>Y dos más, para que no te las vendan:</p>
+<ul><li><strong>CVE</strong> (<em>Common Vulnerabilities and Exposures</em>). El número de documento de una vulnerabilidad pública. Por ejemplo, <code>CVE-2021-44228</code> es Log4Shell. Cuando un escáner te dice "vulnerable a CVE-tal", buscás ese número y tenés toda la historia.</li><li><strong>CVSS.</strong> El puntaje de gravedad de 0 a 10 que suele acompañar a los CVE. Útil, pero recordá 1.0: sin contexto, el puntaje miente.</li></ul>
 <hr>
 <h2>2.0 — Quién está del otro lado</h2>
 <p>No todos los atacantes son iguales. Conocerlos te dice qué esperar.</p>
-<table><thead><tr><th>Actor</th><th>Motivación</th><th>Recursos</th><th>Ejemplo típico</th></tr></thead><tbody><tr><td><strong>Oportunista</strong></td><td>Curiosidad, ego, plata fácil</td><td>Herramientas públicas, poco tiempo</td><td>Escanea Internet buscando lo que esté abierto</td></tr><tr><td><strong>Cibercrimen organizado</strong></td><td>Dinero</td><td>Mucho. Es una industria</td><td>Ransomware con afiliados, venta de bases de datos</td></tr><tr><td><strong>Hacktivista</strong></td><td>Ideología, protesta</td><td>Variables</td><td>Defacements, filtraciones, DDoS</td></tr><tr><td><strong>Insider</strong> (interno)</td><td>Venganza, dinero, error</td><td>Acceso legítimo</td><td>Empleado que se lleva la base de clientes</td></tr><tr><td><strong>Estado-nación / APT</strong></td><td>Espionaje, sabotaje, dinero</td><td>Enormes, paciencia de años</td><td>Grupos como Lazarus (Corea del Norte)</td></tr></tbody></table>
+<table><thead><tr><th>Actor</th><th>Motivación</th><th>Recursos</th><th>Ejemplo típico</th></tr></thead><tbody><tr><td><strong>Oportunista</strong></td><td>Curiosidad, ego, plata fácil</td><td>Herramientas públicas, poco tiempo</td><td>Escanea internet buscando lo que esté abierto</td></tr><tr><td><strong>Cibercrimen organizado</strong></td><td>Dinero</td><td>Mucho. Es una industria</td><td>Ransomware con afiliados, venta de bases de datos</td></tr><tr><td><strong>Hacktivista</strong></td><td>Ideología, protesta</td><td>Variables</td><td>Defacements, filtraciones, DDoS</td></tr><tr><td><strong>Insider</strong> (interno)</td><td>Venganza, dinero, error</td><td>Acceso legítimo</td><td>Empleado que se lleva la base de clientes</td></tr><tr><td><strong>Estado-nación / APT</strong></td><td>Espionaje, sabotaje, dinero</td><td>Enormes, paciencia de años</td><td>Grupos como Lazarus (Corea del Norte)</td></tr></tbody></table>
 <p><strong>APT</strong> significa <em>Advanced Persistent Threat</em>: avanzada, persistente, amenaza. Lo importante es la P. No entran, roban y se van. Se quedan meses sin hacer ruido.</p>
 <p>Fijate algo: el oportunista es el más común y el más fácil de frenar. La mayoría de los incidentes no requieren un genio. Requieren una puerta abierta.</p>
 <h2>2.1 — El cibercrimen es un negocio</h2>
@@ -277,9 +276,9 @@
 <h2>3.0 — La tríada CIA</h2>
 <p>No, no esa CIA.</p>
 <p>Es el modelo que se usa para describir qué se rompe cuando hay un incidente. Por sus siglas en inglés:</p>
-<p>🔒 <strong>Confidencialidad</strong> (<em>Confidentiality</em>). Que la información solo la vea quien debe. Se rompe cuando: se filtra una base de datos, alguien lee correos ajenos, un empleado manda un archivo a quien no debía.</p>
-<p>✅ <strong>Integridad</strong> (<em>Integrity</em>). Que la información sea correcta y no haya sido alterada sin autorización. Se rompe cuando: alguien modifica un sueldo, cambia el CBU de un proveedor en una factura, altera un registro de auditoría para tapar sus huellas.</p>
-<p>🟢 <strong>Disponibilidad</strong> (<em>Availability</em>). Que la información y los sistemas estén accesibles cuando se necesitan. Se rompe cuando: el ransomware cifra todo, un DDoS tumba la web, se corta la luz del datacenter.</p>
+<p><strong>Confidencialidad</strong> (<em>Confidentiality</em>). Que la información solo la vea quien debe. Se rompe cuando: se filtra una base de datos, alguien lee correos ajenos, un empleado manda un archivo a quien no debía.</p>
+<p><strong>Integridad</strong> (<em>Integrity</em>). Que la información sea correcta y no haya sido alterada sin autorización. Se rompe cuando: alguien modifica un sueldo, cambia el CBU de un proveedor en una factura, altera un registro de auditoría para tapar sus huellas.</p>
+<p><strong>Disponibilidad</strong> (<em>Availability</em>). Que la información y los sistemas estén accesibles cuando se necesitan. Se rompe cuando: el ransomware cifra todo, un DDoS tumba la web, se corta la luz del datacenter.</p>
 <p>Volvé al caso del capítulo 1, el de los sueldos de la PSA. Robaron datos personales: confidencialidad. Descontaron plata con conceptos falsos: integridad. Un solo incidente, dos patas de la tríada rotas.</p>
 <p>Cada vez que leas una noticia de seguridad, hacé el ejercicio: ¿qué pata se rompió?</p>
 <h2>3.1 — Las letras que se agregan</h2>

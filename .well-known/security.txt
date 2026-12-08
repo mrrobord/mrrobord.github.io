@@ -1,5 +1,5 @@
 Contact: mailto:seguridad@mrrobord.com
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: es, en
-Policy: https://mrrobord.github.io/seguridad/
-Canonical: https://mrrobord.github.io/.well-known/security.txt
+Policy: https://mrrobord.com/seguridad/
+Canonical: https://mrrobord.com/.well-known/security.txt
