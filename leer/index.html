@@ -2,6 +2,8 @@
 <html lang="es" data-tema="papel">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/ 'sha256-TOR0F80yIvYnJlNP5aQj41HEqlzNTSSUZ8svSR/QIkA='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://avncnifhsdsortxhxbbf.supabase.co wss://avncnifhsdsortxhxbbf.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Leer — Hola, amigo</title>
 <meta name="description" content="Leé Hola, amigo: un libro de seguridad ofensiva y defensiva. El prólogo y los primeros capítulos son gratis.">
@@ -13,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/lector.css?v=11">
+<link rel="stylesheet" href="../assets/lector.css?v=12">
 <script>try{var t=localStorage.getItem("ha-tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="noche";}catch(e){}</script>
 </head>
 <body>
@@ -83,7 +85,7 @@
   <div class="fila"><button id="menos" aria-label="Achicar letra">A−</button><button id="mas" aria-label="Agrandar letra">A+</button></div>
   <p>Tema</p>
   <div class="fila"><button data-tema="papel" aria-pressed="false">Papel</button><button data-tema="noche" aria-pressed="false">Noche</button></div>
-  <p style="color:#7f97b4">Teclado: ← → o espacio para pasar página. Ctrl+F para buscar.</p>
+  <p class="teclado">Teclado: ← → o espacio para pasar página. Ctrl+F para buscar.</p>
   <div id="prueba" hidden>
     <p class="parte">Modo de prueba (solo en tu compu)</p>
     <div class="fila col"><button data-modo="real">Cuenta real (Supabase)</button><button data-modo="visitante">Visitante sin cuenta</button><button data-modo="cuenta">Con cuenta, sin compra</button><button data-modo="lector">Compró el libro</button></div>
@@ -336,8 +338,8 @@
 
 <script src="../assets/config.js?v=9"></script>
 <script src="../assets/datos.js?v=6"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="../assets/fuente.js?v=9"></script>
-<script src="../assets/lector.js?v=12"></script>
+<script src="../assets/lector.js?v=13"></script>
 </body>
 </html>

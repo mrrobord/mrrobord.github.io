@@ -1,3 +1,5 @@
+// Si alguien mete esta página dentro de otra (clickjacking), se sale del marco.
+if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.hidden = true; } }
 // Lector paginado: el texto de cada sección se reparte en columnas del tamaño de una página
 // y se "pasa la hoja" corriendo esas columnas. En pantallas anchas se ven dos páginas, como un libro abierto.
 // Encima: subrayados, notas, marcadores, buscador y marca de agua del ejemplar.

@@ -1,3 +1,5 @@
+// Si alguien mete esta página dentro de otra (clickjacking), se sale del marco.
+if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.hidden = true; } }
 // La terminal de entrada. Todo lo que escriben acá queda en el navegador: no se manda a ningún lado.
 (function () {
   const salida = document.getElementById("salida");
