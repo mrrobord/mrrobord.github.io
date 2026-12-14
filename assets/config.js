@@ -7,7 +7,7 @@
 // SUPABASE_URL / SUPABASE_KEY: el servidor de cuentas. La clave "publishable" está hecha para ir en la web:
 // por sí sola no abre nada; lo que cada cuenta puede ver lo deciden las reglas de la base.
 window.CONFIG = {
-  VENTA: false,
+  VENTA: true,
   PRECIO_LISTA: "$54.900",
   PRECIO_LANZAMIENTO: "$44.900",
   SUPABASE_URL: "https://avncnifhsdsortxhxbbf.supabase.co",
