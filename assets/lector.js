@@ -162,7 +162,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
   // ---------- contenido ----------
   function precioHTML() {
     if (!CFG.PRECIO_LISTA) return "";
-    return `<p class="precio">${CFG.PRECIO_LANZAMIENTO ? `<s>${CFG.PRECIO_LISTA}</s> <strong>${CFG.PRECIO_LANZAMIENTO}</strong> precio de lanzamiento` : `<strong>${CFG.PRECIO_LISTA}</strong>`}</p>`;
+    return `<p class="precio">${CFG.PRECIO_LANZAMIENTO ? `<s>${CFG.PRECIO_LISTA}</s> <strong>${CFG.PRECIO_LANZAMIENTO}</strong> precio de lanzamiento${CFG.LANZAMIENTO_HASTA ? ` hasta el ${CFG.LANZAMIENTO_HASTA}` : ""}` : `<strong>${CFG.PRECIO_LISTA}</strong>`}</p>`;
   }
   // En la compu del autor, con cuenta real, el botón anda aunque la venta no esté abierta (para probar).
   function ventaAbierta() { return F.activo && (CFG.VENTA || (F.local && F.modoPrueba() === "real")); }

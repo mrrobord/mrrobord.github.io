@@ -11,6 +11,7 @@ window.CONFIG = {
   VENTA: true,
   PRECIO_LISTA: "$54.900",
   PRECIO_LANZAMIENTO: "$44.900",
+  LANZAMIENTO_HASTA: "31/12", // fecha de fin del precio de lanzamiento (solo para mostrar). Vacío = sin fecha.
   HOTMART_URL: "https://pay.hotmart.com/C108971359K?off=34p3xwur",
   SUPABASE_URL: "https://avncnifhsdsortxhxbbf.supabase.co",
   SUPABASE_KEY: "sb_publishable_fEZ4NJ83QvXqVn8n1lHevA_IIgcYhUB"

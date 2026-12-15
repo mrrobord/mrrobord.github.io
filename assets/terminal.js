@@ -116,7 +116,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
   }
   const pr = document.querySelector("[data-precio]");
   if (CFG.PRECIO_LANZAMIENTO && CFG.PRECIO_LISTA)
-    pr.innerHTML = `<s>${CFG.PRECIO_LISTA}</s> <b class="lanz">${CFG.PRECIO_LANZAMIENTO}</b> precio de lanzamiento`;
+    pr.innerHTML = `<s>${CFG.PRECIO_LISTA}</s> <b class="lanz">${CFG.PRECIO_LANZAMIENTO}</b> precio de lanzamiento${CFG.LANZAMIENTO_HASTA ? ` hasta el ${CFG.LANZAMIENTO_HASTA}` : ""}`;
   else if (CFG.PRECIO_LISTA) pr.innerHTML = `<b class="lanz">${CFG.PRECIO_LISTA}</b>`;
 
   // lista de aviso (solo mientras la venta no abre)
