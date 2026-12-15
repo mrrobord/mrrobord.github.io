@@ -16,3 +16,18 @@ window.CONFIG = {
   SUPABASE_URL: "https://avncnifhsdsortxhxbbf.supabase.co",
   SUPABASE_KEY: "sb_publishable_fEZ4NJ83QvXqVn8n1lHevA_IIgcYhUB"
 };
+
+// De qué tuit llegó cada compra: los links de X llevan ?de=algo (ej. mrrobord.com/?de=whatsapp).
+// Se guarda 30 días en este navegador y viaja con la compra (Mercado Pago: columna compras.origen;
+// Hotmart: parámetro src, que se ve en sus reportes). Solo letras, números y guiones.
+window.ORIGEN = (function () {
+  const ok = (v) => /^[a-z0-9-]{1,40}$/.test(v || "");
+  try {
+    const de = (new URLSearchParams(location.search).get("de") || "").toLowerCase();
+    if (ok(de)) { localStorage.setItem("origen", JSON.stringify({ v: de, t: Date.now() })); return de; }
+    const g = JSON.parse(localStorage.getItem("origen") || "null");
+    if (g && ok(g.v) && Date.now() - g.t < 30 * 864e5) return g.v;
+  } catch { /* sin localStorage: sin origen */ }
+  return "";
+})();
+window.hotmartURL = () => window.CONFIG.HOTMART_URL + (window.ORIGEN ? "&src=" + window.ORIGEN : "");

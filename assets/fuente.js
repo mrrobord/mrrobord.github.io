@@ -93,7 +93,7 @@ window.FUENTE = (function () {
   async function comprar() {
     if (simulado()) throw new Error("En modo de prueba no se cobra: pasá a «Cuenta real» en Ajustes.");
     if (!sb || !ses) { const e = new Error("sin cuenta"); e.sinCuenta = true; throw e; }
-    const { data, error } = await sb.functions.invoke("crear-pago", { body: { volver: location.origin + location.pathname } });
+    const { data, error } = await sb.functions.invoke("crear-pago", { body: { volver: location.origin + location.pathname, origen: window.ORIGEN || "" } });
     if (error) {
       let m = "";
       try { m = (await error.context.json()).error; } catch {}

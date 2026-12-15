@@ -112,7 +112,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
   }
   const ex = document.querySelector("[data-exterior]");
   if (ex && CFG.VENTA && /^https:\/\/pay\.hotmart\.com\//.test(CFG.HOTMART_URL || "")) {
-    ex.querySelector("a").href = CFG.HOTMART_URL; ex.hidden = false;
+    ex.querySelector("a").href = window.hotmartURL(); ex.hidden = false;
   }
   const pr = document.querySelector("[data-precio]");
   if (CFG.PRECIO_LANZAMIENTO && CFG.PRECIO_LISTA)
