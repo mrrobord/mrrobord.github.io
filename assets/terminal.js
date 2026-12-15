@@ -110,6 +110,10 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
     const b = document.querySelector("[data-pago]");
     b.href = "leer/?comprar=1"; b.textContent = "Comprar"; b.removeAttribute("aria-disabled");
   }
+  const ex = document.querySelector("[data-exterior]");
+  if (ex && CFG.VENTA && /^https:\/\/pay\.hotmart\.com\//.test(CFG.HOTMART_URL || "")) {
+    ex.querySelector("a").href = CFG.HOTMART_URL; ex.hidden = false;
+  }
   const pr = document.querySelector("[data-precio]");
   if (CFG.PRECIO_LANZAMIENTO && CFG.PRECIO_LISTA)
     pr.innerHTML = `<s>${CFG.PRECIO_LISTA}</s> <b class="lanz">${CFG.PRECIO_LANZAMIENTO}</b> precio de lanzamiento`;

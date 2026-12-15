@@ -178,6 +178,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
       ${precioHTML()}
       ${ventaAbierta() ? `<label class="acepto"><input type="checkbox" data-acepto ${aceptoDigital() ? "checked" : ""}> <span>Entiendo que el acceso es inmediato y que, una vez que abro el libro completo, no puedo pedir la devolución (contenido digital, art. 1116 del Código Civil y Comercial). <a href="../terminos/#arrepentimiento">Términos</a></span></label>` : ""}
       <p>${comprar}</p>
+      ${ventaAbierta() && /^https:\/\/pay\.hotmart\.com\//.test(CFG.HOTMART_URL || "") ? `<p class="chico">¿Estás fuera de Argentina? <a href="${escH(CFG.HOTMART_URL)}" rel="noopener">Pagá desde el exterior con Hotmart</a>, en tu moneda. Después entrá acá con el mismo mail que usaste para pagar.</p>` : ""}
       <p class="chico">${ses ? `Entraste como ${escH(ses.email)}.` : F.activo ? `¿Ya lo compraste? <a href="#" data-ir-panel="ajustes">Entrá con tu email</a>.` : `¿Ya lo compraste? Muy pronto vas a poder entrar con tu email.`}</p>
       <p><a class="boton sec" href="#" data-ir-panel="indice">Ver el índice</a></p></div>`;
   }
