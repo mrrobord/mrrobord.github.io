@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/lector.css?v=12">
+<link rel="stylesheet" href="../assets/lector.css?v=13">
 <script>try{var t=localStorage.getItem("ha-tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="noche";}catch(e){}</script>
 </head>
 <body>
@@ -77,6 +77,11 @@
     <div id="cuenta-dentro" hidden>
       <p>Entraste como <b id="cuenta-email"></b></p>
       <p class="nota-p" id="cuenta-estado"></p>
+      <div id="regalos" hidden>
+        <p class="nota-p"><b>Regalalo.</b> Pagás uno y te damos un link para mandarle a quien quieras: lo abre con su email y el libro queda en su cuenta. Si nadie lo abrió, podés pedir la devolución.</p>
+        <div class="fila"><button id="regalar" type="button">Comprar para regalar</button></div>
+        <ul id="mis-regalos" class="mis-regalos" hidden></ul>
+      </div>
       <div class="fila"><button id="salir">Salir</button></div>
     </div>
   </div>
@@ -117,7 +122,7 @@
 <script src="../assets/config.js?v=13"></script>
 <script src="../assets/datos.js?v=6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="../assets/fuente.js?v=10"></script>
-<script src="../assets/lector.js?v=16"></script>
+<script src="../assets/fuente.js?v=11"></script>
+<script src="../assets/lector.js?v=17"></script>
 </body>
 </html>

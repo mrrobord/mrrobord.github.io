@@ -178,6 +178,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
       ${precioHTML()}
       ${ventaAbierta() ? `<label class="acepto"><input type="checkbox" data-acepto ${aceptoDigital() ? "checked" : ""}> <span>Entiendo que el acceso es inmediato y que, una vez que abro el libro completo, no puedo pedir la devolución (contenido digital, art. 1116 del Código Civil y Comercial). <a href="../terminos/#arrepentimiento">Términos</a></span></label>` : ""}
       <p>${comprar}</p>
+      ${ventaAbierta() ? `<p class="chico">¿Es para otra persona? <a href="#" data-regalar>Compralo para regalar</a>: te damos un link para que se lo mandes.</p>` : ""}
       ${ventaAbierta() && /^https:\/\/pay\.hotmart\.com\//.test(CFG.HOTMART_URL || "") ? `<p class="chico">¿Estás fuera de Argentina? <a href="${escH(window.hotmartURL())}" rel="noopener">Pagá desde el exterior con Hotmart</a>, en tu moneda. Después entrá acá con el mismo mail que usaste para pagar.</p>` : ""}
       <p class="chico">${ses ? `Entraste como ${escH(ses.email)}.` : F.activo ? `¿Ya lo compraste? <a href="#" data-ir-panel="ajustes">Entrá con tu email</a>.` : `¿Ya lo compraste? Muy pronto vas a poder entrar con tu email.`}</p>
       <p><a class="boton sec" href="#" data-ir-panel="indice">Ver el índice</a></p></div>`;
@@ -508,7 +509,25 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
       $("cuenta-estado").textContent = F.tieneAcceso() ? "Tenés el libro completo. ¡Buena lectura!" : "Todavía no compraste el libro. Igual tus subrayados y notas de la parte gratis se guardan en tu cuenta.";
     }
     if (!F.activo && !ses) $("cuenta").hidden = true;
+    $("regalos").hidden = !(ses && ventaAbierta());
+    if (ses && ventaAbierta()) pintarRegalos();
   }
+  const linkRegalo = (c) => `${location.origin}${location.pathname}?regalo=${encodeURIComponent(c)}`;
+  async function pintarRegalos() {
+    const rs = await F.misRegalos().catch(() => []);
+    const ul = $("mis-regalos");
+    ul.innerHTML = rs.map((r) => `<li><code>${escH(linkRegalo(r.codigo))}</code>
+      ${r.usado ? `<span class="chico">Ya lo abrieron.</span>` : `<button type="button" data-copiar-regalo="${escH(linkRegalo(r.codigo))}">Copiar link</button>`}</li>`).join("");
+    ul.hidden = !rs.length;
+    return rs;
+  }
+  $("mis-regalos").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copiar-regalo]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copiarRegalo); b.textContent = "Copiado"; }
+    catch { b.textContent = "Copialo a mano"; }
+    setTimeout(() => (b.textContent = "Copiar link"), 1800);
+  });
+  $("regalar").addEventListener("click", (e) => { e.preventDefault(); iniciarCompra(e.currentTarget, true); });
   $("form-entrar").addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = $("email").value.trim(), b = e.target.querySelector("button"), msj = $("entrar-msj");
@@ -569,10 +588,11 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
   }
   // Antes de pagar: aceptar que es contenido digital de acceso inmediato (sin devolución una vez abierto).
   function aceptoDigital() { try { return localStorage.getItem("ha-acepto") === "1"; } catch { return false; } }
-  async function iniciarCompra(boton) {
+  // regalo = true: paga un link de regalo (se puede devolver mientras nadie lo abra; no pide la casilla).
+  async function iniciarCompra(boton, regalo = false) {
     const casilla = document.querySelector("[data-acepto]");
     if (casilla && casilla.checked) { try { localStorage.setItem("ha-acepto", "1"); } catch {} }
-    if (!aceptoDigital()) {
+    if (!regalo && !aceptoDigital()) {
       try { localStorage.removeItem("ha-comprar"); } catch {}
       if (!casilla) { const s = secs.find((x) => !x.libre && x.id.startsWith("cap")); if (s) await irA(s.id, 0); }
       aviso("Antes de pagar, marcá la casilla de arriba del botón.", 2600);
@@ -580,27 +600,46 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
     }
     if (!F.sesion()) {
       // Primero la cuenta: el libro queda atado a tu email. Al volver del link del mail, sigue solo.
-      try { localStorage.setItem("ha-comprar", "1"); } catch {}
+      try { localStorage.setItem("ha-comprar", regalo ? "regalo" : "1"); } catch {}
       abrir("ajustes");
-      $("entrar-msj").textContent = "Primero dejá tu email: el libro queda guardado en tu cuenta. Después del link seguís directo al pago.";
+      $("entrar-msj").textContent = regalo
+        ? "Primero dejá tu email (el tuyo, no el de quien lo recibe): ahí te guardamos el link de regalo. Después del link seguís directo al pago."
+        : "Primero dejá tu email: el libro queda guardado en tu cuenta. Después del link seguís directo al pago.";
       $("email").focus();
       return;
     }
     try { localStorage.removeItem("ha-comprar"); } catch {}
+    const textoBoton = boton ? boton.textContent : "";
     if (boton) { boton.disabled = true; boton.textContent = "Abriendo Mercado Pago…"; }
     try {
-      const r = await F.comprar();
+      const r = await F.comprar(regalo);
       if (r && r.ya) { aviso("Ya tenés el libro. Abriéndolo…", 0); setTimeout(() => location.reload(), 600); return; }
       location.href = r.url;
     } catch (e) {
       aviso(e.message || "No se pudo abrir Mercado Pago.", 4000);
-      if (boton) { boton.disabled = false; boton.textContent = "Comprar el libro completo"; }
+      if (boton) { boton.disabled = false; boton.textContent = textoBoton; }
     }
   }
   // Volviendo de Mercado Pago: ?pago=aprobado|pendiente|fallo
-  async function volvioDelPago(estado) {
+  async function volvioDelPago(estado, regalo = false) {
     history.replaceState(null, "", location.pathname + location.hash);
     if (estado === "fallo") { aviso("El pago no se completó y no se te cobró nada. Podés probar de nuevo cuando quieras.", 6000); return; }
+    if (regalo) {
+      if (estado === "pendiente") { aviso("Tu pago quedó pendiente. Cuando se acredite, el link de regalo aparece en Tu cuenta.", 7000); return; }
+      aviso("Pago aprobado. Preparando tu link de regalo…", 0);
+      const antes = Date.now() - 30 * 60 * 1000;
+      for (let i = 0; i < 20; i++) {
+        const rs = await F.misRegalos().catch(() => []);
+        if (rs.some((r) => !r.usado && Date.parse(r.creado) > antes)) {
+          abrir("ajustes"); await pintarRegalos();
+          aviso("¡Listo! Copiá el link de regalo y mandáselo a quien quieras. Sirve una sola vez.", 9000);
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 2500));
+      }
+      aviso("Mercado Pago está tardando en avisar. En unos minutos el link aparece en Tu cuenta.", 9000);
+      return;
+    }
     if (F.tieneAcceso()) { aviso("¡Listo! Tenés el libro completo.", 3500); return; }
     if (estado === "pendiente") { aviso("Tu pago quedó pendiente. Cuando se acredite, el libro se abre solo en esta cuenta.", 7000); return; }
     // Aprobado: el aviso de Mercado Pago puede tardar unos segundos en llegar.
@@ -629,6 +668,8 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
     if (panel) { e.preventDefault(); abrir(panel.dataset.irPanel); return; }
     const cb = e.target.closest("[data-comprar]");
     if (cb) { e.preventDefault(); iniciarCompra(cb); return; }
+    const rg = e.target.closest("[data-regalar]");
+    if (rg) { e.preventDefault(); iniciarCompra(null, true); return; }
     const mk = e.target.closest("mark.subr");
     if (mk && !String(getSelection())) { abrirPop(mk); return; }
     if (!pop.hidden) { cerrarPop(); return; }
@@ -681,7 +722,11 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
     let regalo = null; try { regalo = localStorage.getItem("ha-regalo"); } catch {}
     if (regalo && F.tieneAcceso()) { try { localStorage.removeItem("ha-regalo"); } catch {} regalo = null; }
     if (regalo) recibirRegalo(regalo);
-    else if (q.get("pago")) volvioDelPago(q.get("pago"));
+    else if (q.get("pago")) volvioDelPago(q.get("pago"), q.get("tipo") === "regalo");
+    else if (ventaAbierta() && (q.has("regalar") || (F.sesion() && localStorage.getItem("ha-comprar") === "regalo"))) {
+      if (q.has("regalar")) history.replaceState(null, "", location.pathname + location.hash);
+      iniciarCompra(null, true);
+    }
     else if (!F.tieneAcceso() && ventaAbierta() && (q.has("comprar") || (F.sesion() && localStorage.getItem("ha-comprar")))) {
       if (q.has("comprar")) history.replaceState(null, "", location.pathname + location.hash);
       iniciarCompra();

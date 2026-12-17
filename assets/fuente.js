@@ -90,10 +90,11 @@ window.FUENTE = (function () {
 
   // ---- compra ----
   // Pide a la función del servidor el link de Mercado Pago. El precio lo pone el servidor, no esta página.
-  async function comprar() {
+  // regalo = true: se paga un link de regalo para otra persona; el libro NO se abre en esta cuenta.
+  async function comprar(regalo = false) {
     if (simulado()) throw new Error("En modo de prueba no se cobra: pasá a «Cuenta real» en Ajustes.");
     if (!sb || !ses) { const e = new Error("sin cuenta"); e.sinCuenta = true; throw e; }
-    const { data, error } = await sb.functions.invoke("crear-pago", { body: { volver: location.origin + location.pathname, origen: window.ORIGEN || "" } });
+    const { data, error } = await sb.functions.invoke("crear-pago", { body: { volver: location.origin + location.pathname, origen: window.ORIGEN || "", regalo: !!regalo } });
     if (error) {
       let m = "";
       try { m = (await error.context.json()).error; } catch {}
@@ -106,6 +107,13 @@ window.FUENTE = (function () {
     if (!sb || !ses) throw new Error("Entrá con tu email primero.");
     const { error } = await sb.rpc("canjear_regalo", { p_codigo: codigo });
     if (error) throw new Error(error.message);
+  }
+  // Los links de regalo que compró esta cuenta: [{ codigo, creado, usado }]
+  async function misRegalos() {
+    if (!sb || !ses || simulado()) return [];
+    const { data, error } = await sb.rpc("mis_regalos");
+    if (error) { console.warn("mis regalos:", error.message); return []; }
+    return data || [];
   }
   // Después de pagar: ¿ya llegó el aviso de Mercado Pago?
   async function revisarCompra() {
@@ -143,5 +151,5 @@ window.FUENTE = (function () {
     }, 1500);
   }
 
-  return { local, modoPrueba, listo, sesion, tieneAcceso, esLibre, seccion, textosParaBuscar, entrar, entrarConCodigo, salir, comprar, revisarCompra, canjearRegalo, traerDatos, guardarDatos, activo: !!sb };
+  return { local, modoPrueba, listo, sesion, tieneAcceso, esLibre, seccion, textosParaBuscar, entrar, entrarConCodigo, salir, comprar, misRegalos, revisarCompra, canjearRegalo, traerDatos, guardarDatos, activo: !!sb };
 })();

@@ -109,6 +109,8 @@ if (window.top !== window.self) { try { window.top.location.replace(window.locat
   if (CFG.VENTA) {
     const b = document.querySelector("[data-pago]");
     b.href = "leer/?comprar=1"; b.textContent = "Comprar"; b.removeAttribute("aria-disabled");
+    const rg = document.querySelector("[data-regalar]");
+    if (rg) { rg.querySelector("a").href = "leer/?regalar=1" + (window.ORIGEN ? "&de=" + window.ORIGEN : ""); rg.hidden = false; }
   }
   const ex = document.querySelector("[data-exterior]");
   if (ex && CFG.VENTA && /^https:\/\/pay\.hotmart\.com\//.test(CFG.HOTMART_URL || "")) {

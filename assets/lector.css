@@ -193,3 +193,8 @@ button{font:inherit;color:inherit;}
 .barra{flex-wrap:wrap;}
 .actualizando{order:-1;flex-basis:100%;margin:0 0 4px;padding:6px 10px;border:1px solid #6B2E91;border-radius:6px;background:#1a0f26;color:#e6d6f5;font-size:.74rem;line-height:1.4;text-align:center;}
 .teclado{color:#7f97b4}
+
+/* Regalos comprados (Tu cuenta) */
+.mis-regalos { list-style: none; padding: 0; margin: .6em 0 0; display: grid; gap: .6em; }
+.mis-regalos li { display: grid; gap: .35em; }
+.mis-regalos code { font-size: .78em; word-break: break-all; user-select: all; }
